@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Site interativo sobre o poema Soneto cientifico a fingir, de Ana Luisa Amaral.">
+<title>Soneto a Fingir</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body { margin: 0; } [hidden] { display: none !important; } img { max-width: 100%; }
+/* Layout: uma noite azul à Miró — secções empilhadas como estrofes, o poema no centro, pontos e um círculo vermelho a atravessar tudo. Um só visual (escuro) por escolha. */
+:root {
+  --blue: #1C2F8F;
+  --night: #101A55;
+  --deep: #0A1240;
+  --paper: #F3ECDD;
+  --muted: #B8C1EC;
+  --red: #E0402F;
+  --yellow: #F4C430;
+  --mint: #7FD6B5;
+  --pink: #F59CB8;
+  --orange: #F29143;
+  --sky: #8EC8FF;
+  --lilac: #C9AEFF;
+  --line: rgba(243, 236, 221, 0.18);
+  --card: rgba(243, 236, 221, 0.06);
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --text: 'Instrument Sans', 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--deep); }
+a { color: var(--yellow); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+section { position: relative; padding-block: 88px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); margin: 0 0 14px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; margin: 0 0 18px; text-wrap: balance; letter-spacing: -0.01em; }
+h2 em { font-style: italic; font-weight: 400; color: var(--red); }
+.lede { color: var(--muted); max-width: 62ch; font-size: 19px; margin: 0 0 40px; }
+
+/* ---------- barra de topo ---------- */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(10, 18, 64, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 16px; height: 52px; }
+.brand { font-family: var(--display); font-style: italic; font-size: 18px; white-space: nowrap; }
+.brand b { color: var(--red); font-style: normal; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.nav a.on { background: var(--paper); color: var(--deep); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--red); }
+@media (max-width: 720px) { .brand { display: none; } .nav { margin-left: 0; } }
+
+/* ---------- abertura ---------- */
+.hero { position: relative; overflow: hidden; background: var(--blue); padding-block: 0; border-top: 0; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: 96px 88px; min-height: 620px; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.hero .wrap > * { pointer-events: auto; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(54px, 10vw, 128px); line-height: 0.92; margin: 0; letter-spacing: -0.02em; max-width: 9.5em; }
+.hero h1 .w { display: inline-block; transition: transform 0.4s cubic-bezier(.3,1.6,.5,1); }
+.hero h1 .w:hover { transform: rotate(-4deg) translateY(-6px); color: var(--yellow); }
+.hero h1 i { font-weight: 300; color: var(--paper); }
+.hero h1 .coxo { display: inline-block; transform-origin: bottom left; animation: coxear 3.2s ease-in-out infinite; color: var(--red); font-style: italic; font-weight: 400; }
+@keyframes coxear { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+.hero .by { margin-top: 28px; font-size: 20px; color: var(--muted); }
+.hero .by b { color: var(--paper); font-weight: 600; }
+.hero .meta { margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 0.06em; }
+.hint { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1.5px solid var(--paper); background: transparent; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 15px; transition: background 0.2s, color 0.2s, transform 0.2s; }
+.btn:hover { background: var(--paper); color: var(--deep); }
+.btn.solid { background: var(--red); border-color: var(--red); color: var(--paper); }
+.btn.solid:hover { background: var(--paper); color: var(--deep); border-color: var(--paper); }
+.keys { font-size: 13px; color: var(--muted); }
+.keys kbd { font-family: var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+
+/* ---------- razões ---------- */
+.reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 900px) { .reasons { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .reasons { grid-template-columns: 1fr; } }
+.reason { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; min-height: 190px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.3s, background 0.3s; }
+.reason:hover { transform: translateY(-4px); background: rgba(243, 236, 221, 0.1); }
+.reason .dot { width: 34px; height: 34px; border-radius: 50%; }
+.reason h3 { font-family: var(--display); font-size: 23px; font-weight: 600; margin: 0; line-height: 1.15; }
+.reason p { margin: 0; color: var(--muted); font-size: 15.5px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s, opacity 0.4s; }
+.reason .more { font-family: var(--mono); font-size: 12px; color: var(--yellow); margin-top: auto; }
+.reason[aria-expanded="true"] p { max-height: 220px; opacity: 1; }
+.reason[aria-expanded="true"] .more { display: none; }
+
+/* ---------- poeta ---------- */
+.tl { position: relative; margin: 8px 0 28px; }
+.tl-line { position: relative; height: 120px; }
+.tl-line::before { content: ""; position: absolute; left: 0; right: 0; top: 58px; height: 2px; background: var(--paper); opacity: 0.5; }
+.tl-pt { position: absolute; top: 0; transform: translateX(-50%); background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 90px; }
+.tl-pt .yr { font-family: var(--mono); font-size: 14px; color: var(--muted); height: 24px; }
+.tl-pt .c { width: 22px; height: 22px; border-radius: 50%; background: var(--night); border: 3px solid var(--paper); transition: transform 0.25s, background 0.25s; }
+.tl-pt .lb { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.2; }
+.tl-pt:hover .c { transform: scale(1.3); }
+.tl-pt.on .c { background: var(--red); border-color: var(--red); transform: scale(1.45); }
+.tl-pt.on .yr { color: var(--paper); }
+.tl-card { display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; min-height: 170px; }
+.tl-card .big { font-family: var(--display); font-size: 64px; font-weight: 700; color: var(--red); line-height: 1; }
+.tl-card h3 { font-family: var(--display); font-size: 28px; margin: 0 0 8px; font-weight: 600; }
+.tl-card p { margin: 0; color: var(--muted); max-width: 60ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.fact { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+.fact b { color: var(--yellow); }
+@media (max-width: 640px) { .tl-card { grid-template-columns: 1fr; gap: 10px; } .tl-card .big { font-size: 44px; } .tl-pt .lb { display: none; } .tl-line { height: 80px; } .tl-pt { width: 56px; } }
+
+/* ---------- poema ---------- */
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.mode { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 500; transition: all 0.2s; }
+.mode:hover { border-color: var(--paper); }
+.mode[aria-pressed="true"] { background: var(--paper); color: var(--deep); border-color: var(--paper); }
+.mode-help { color: var(--muted); font-size: 15.5px; margin: 0 0 22px; min-height: 2.6em; max-width: 70ch; }
+.poem-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+@media (max-width: 900px) { .poem-grid { grid-template-columns: 1fr; } }
+.paper { background: var(--paper); color: var(--deep); border-radius: 22px; padding: 34px 30px 30px; position: relative; overflow: hidden; }
+.paper h3 { font-family: var(--display); font-size: 28px; margin: 0 0 22px; font-weight: 700; }
+.stanza { margin-bottom: 18px; }
+.verse { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; align-items: baseline; gap: 6px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 3px 4px; color: inherit; font-family: var(--display); font-size: clamp(17px, 2.1vw, 22px); line-height: 1.45; transition: background 0.2s, opacity 0.3s; }
+.verse:hover { background: rgba(28, 47, 143, 0.08); }
+.verse.sel { background: rgba(224, 64, 47, 0.13); }
+.verse.speaking { background: var(--yellow); }
+.verse .n { font-family: var(--mono); font-size: 11px; color: #6B6F8A; text-align: right; }
+.verse .r { font-family: var(--mono); font-size: 13px; font-weight: 600; text-align: center; color: #6B6F8A; }
+.verse.dim { opacity: 0.32; }
+.src { font-size: 13px; color: #5A5E78; margin: 16px 0 0; font-family: var(--text); }
+/* recursos */
+.rc { border-radius: 4px; padding: 0 2px; transition: background 0.2s, opacity 0.2s; }
+.rc.metafora { background: rgba(224, 64, 47, 0.22); box-shadow: inset 0 -3px 0 var(--red); }
+.rc.interrogacao { background: rgba(77, 140, 230, 0.2); box-shadow: inset 0 -3px 0 #3F7FD6; }
+.rc.comparacao { background: rgba(60, 170, 130, 0.22); box-shadow: inset 0 -3px 0 #2E9C74; }
+.rc.anafora { background: rgba(242, 145, 67, 0.25); box-shadow: inset 0 -3px 0 #D9701E; }
+.rc.parentese { background: rgba(245, 156, 184, 0.35); box-shadow: inset 0 -3px 0 #D9608A; }
+.rc.paradoxo { background: rgba(150, 110, 230, 0.22); box-shadow: inset 0 -3px 0 #7C55D6; }
+.rc.repeticao { background: rgba(244, 196, 48, 0.4); box-shadow: inset 0 -3px 0 #C99A08; }
+.rc.ironia { background: rgba(28, 47, 143, 0.16); box-shadow: inset 0 -3px 0 var(--blue); }
+.paper.filtering .rc { background: none; box-shadow: none; }
+.paper.filtering .rc.on { box-shadow: inset 0 -3px 0 currentColor; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.chip { border: 1px solid rgba(10, 18, 64, 0.25); background: transparent; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-family: var(--text); color: var(--deep); display: inline-flex; align-items: center; gap: 6px; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip[aria-pressed="true"] { background: var(--deep); color: var(--paper); }
+/* rima */
+.rh { border-radius: 4px; padding: 0 3px; font-weight: 700; }
+.rh.a { background: var(--yellow); }
+.rh.b { background: var(--red); color: var(--paper); }
+.rh.t { background: var(--sky); }
+/* métrica */
+.syl { display: inline-block; font-family: var(--mono); font-size: 0.72em; border: 1px solid rgba(10, 18, 64, 0.3); border-radius: 6px; padding: 1px 5px; margin: 2px 2px; background: #fff8; }
+.syl.t { background: var(--red); color: var(--paper); border-color: var(--red); }
+.syl.x { opacity: 0.45; border-style: dashed; }
+.cnt { font-family: var(--mono); font-size: 12px; color: var(--red); font-weight: 600; margin-left: 6px; }
+/* leitura */
+.pause { color: var(--red); font-family: var(--mono); font-weight: 700; padding: 0 4px; }
+.emph { font-weight: 800; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.whisper { font-size: 0.82em; opacity: 0.65; font-style: italic; }
+.rise { color: var(--blue); font-family: var(--mono); font-weight: 700; font-size: 0.8em; padding-left: 4px; }
+.player { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.player .btn { border-color: var(--deep); color: var(--deep); }
+.player .btn:hover { background: var(--deep); color: var(--paper); }
+.player small { color: #5A5E78; font-size: 13px; }
+
+.note { position: sticky; top: 76px; background: var(--deep); border: 1px solid var(--line); border-radius: 22px; padding: 28px; min-height: 260px; }
+.note .tag { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--red); color: var(--paper); border-radius: 999px; padding: 4px 10px; margin-bottom: 14px; }
+.note blockquote { font-family: var(--display); font-style: italic; font-size: 22px; line-height: 1.35; margin: 0 0 16px; color: var(--paper); }
+.note p { color: var(--muted); margin: 0 0 12px; }
+.note .nav2 { display: flex; gap: 8px; margin-top: 18px; }
+.note .nav2 button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+.note .nav2 button:hover { border-color: var(--paper); }
+.note.flash { animation: flash 0.5s; }
+@keyframes flash { from { border-color: var(--red); } }
+
+/* ---------- forma ---------- */
+.forma { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+@media (max-width: 860px) { .forma { grid-template-columns: 1fr; } }
+.toggle { display: inline-flex; border: 1.5px solid var(--paper); border-radius: 999px; padding: 4px; margin-bottom: 22px; }
+.toggle button { border: 0; background: none; border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 15px; }
+.toggle button[aria-pressed="true"] { background: var(--paper); color: var(--deep); }
+.bars { position: relative; height: 560px; }
+.bar { position: absolute; left: 0; right: 0; height: 22px; border-radius: 6px; background: rgba(243, 236, 221, 0.12); display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 13px; overflow: hidden; white-space: nowrap; transition: top 0.7s cubic-bezier(.5,0,.2,1), opacity 0.5s, background 0.5s; }
+.bar .l { font-family: var(--mono); font-weight: 700; width: 16px; flex: none; }
+.bar .t { color: var(--muted); overflow: hidden; text-overflow: ellipsis; font-family: var(--display); font-style: italic; font-size: 14px; }
+.bar.ra { background: rgba(244, 196, 48, 0.35); }
+.bar.rb { background: rgba(224, 64, 47, 0.45); }
+.bar.rc2 { background: rgba(142, 200, 255, 0.3); }
+.bar.rd { background: rgba(127, 214, 181, 0.3); }
+.bar.re { background: rgba(201, 174, 255, 0.3); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.stat .k { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.stat .v { font-family: var(--display); font-size: 44px; font-weight: 700; line-height: 1.05; margin: 6px 0 4px; font-variant-numeric: tabular-nums; transition: color 0.4s; }
+.stat .d { font-size: 14px; color: var(--muted); }
+.stat.same .v { color: var(--mint); }
+.stat.diff .v { color: var(--red); }
+.verdict { margin-top: 18px; font-family: var(--display); font-size: 22px; font-style: italic; }
+
+/* ---------- linhas temáticas ---------- */
+.flips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (max-width: 700px) { .flips { grid-template-columns: 1fr; } }
+.flip { perspective: 1200px; background: none; border: 0; padding: 0; text-align: left; height: 250px; }
+.flip .in { position: relative; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+.flip[aria-pressed="true"] .in { transform: rotateY(180deg); }
+.flip .f, .flip .b { position: absolute; inset: 0; border-radius: 22px; padding: 26px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
+.flip .f { background: var(--card); border: 1px solid var(--line); justify-content: space-between; }
+.flip .f h3 { font-family: var(--display); font-size: 34px; font-weight: 600; margin: 0; line-height: 1.05; }
+.flip .f .q { font-family: var(--display); font-style: italic; color: var(--muted); font-size: 18px; }
+.flip .f .tap { font-family: var(--mono); font-size: 12px; color: var(--yellow); }
+.flip .b { background: var(--paper); color: var(--deep); transform: rotateY(180deg); justify-content: center; gap: 10px; }
+.flip .b h4 { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+.flip .b p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+
+/* ---------- quiz ---------- */
+.quiz { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .quiz { grid-template-columns: 1fr; } }
+.qcard { background: var(--paper); color: var(--deep); border-radius: 22px; padding: 32px; }
+.qcard .qn { font-family: var(--mono); font-size: 13px; color: var(--red); letter-spacing: 0.08em; }
+.qcard blockquote { font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; margin: 12px 0 24px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+.opt { border: 1.5px solid rgba(10, 18, 64, 0.25); background: transparent; color: var(--deep); border-radius: 14px; padding: 14px 16px; text-align: left; font-weight: 600; font-size: 16px; transition: all 0.2s; }
+.opt:hover:not(:disabled) { border-color: var(--deep); transform: translateY(-2px); }
+.opt:disabled { cursor: default; }
+.opt.ok { background: #2E9C74; border-color: #2E9C74; color: #fff; }
+.opt.no { background: var(--red); border-color: var(--red); color: #fff; }
+.feedback { margin-top: 18px; font-size: 16px; min-height: 3em; }
+.feedback b { color: var(--blue); }
+.qnext { margin-top: 10px; }
+.qnext .btn { border-color: var(--deep); color: var(--deep); }
+.qnext .btn:hover { background: var(--deep); color: var(--paper); }
+.score { background: var(--deep); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.score .v { font-family: var(--display); font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.score .v span { color: var(--muted); font-size: 32px; }
+.pips { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+.pip { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); }
+.pip.ok { background: var(--mint); border-color: var(--mint); }
+.pip.no { background: var(--red); border-color: var(--red); }
+.pip.cur { border-color: var(--yellow); }
+
+/* ---------- opinião ---------- */
+.op { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .op { grid-template-columns: 1fr; } }
+.op p { font-size: 18px; color: var(--muted); margin: 0 0 16px; max-width: 58ch; }
+.op p b { color: var(--paper); }
+.serve { display: flex; flex-direction: column; gap: 12px; }
+.serve button { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; transition: background 0.3s; }
+.serve button:hover { background: rgba(243, 236, 221, 0.1); }
+.serve .h { font-family: var(--display); font-size: 26px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.serve .h::after { content: "+"; font-family: var(--mono); color: var(--yellow); transition: transform 0.3s; }
+.serve button[aria-expanded="true"] .h::after { transform: rotate(45deg); }
+.serve .t { color: var(--muted); max-height: 0; overflow: hidden; transition: max-height 0.4s, margin 0.4s; font-size: 16px; }
+.serve button[aria-expanded="true"] .t { max-height: 160px; margin-top: 8px; }
+
+.finale { background: var(--red); text-align: left; padding-block: 96px; border-top: 0; overflow: hidden; }
+.finale .big { font-family: var(--display); font-size: clamp(46px, 8vw, 110px); font-weight: 700; line-height: 0.95; margin: 0; letter-spacing: -0.02em; }
+.finale .big i { font-weight: 300; }
+.finale p { margin: 22px 0 0; font-size: 19px; max-width: 50ch; }
+.finale .sun { position: absolute; right: 6%; top: 50%; width: 180px; height: 180px; border-radius: 50%; background: var(--deep); transform: translateY(-50%); }
+.finale .sun2 { position: absolute; right: calc(6% + 150px); top: 22%; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); }
+@media (max-width: 720px) { .finale .sun, .finale .sun2 { display: none; } }
+footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">Soneto <b>a fingir</b></span>
+    <nav class="nav" id="nav" aria-label="Secções">
+      <a href="#inicio">Início</a>
+      <a href="#escolha">A escolha</a>
+      <a href="#poeta">A poeta</a>
+      <a href="#poema">O poema</a>
+      <a href="#forma">A forma</a>
+      <a href="#linhas">Linhas temáticas</a>
+      <a href="#quiz">Desafio</a>
+      <a href="#opiniao">Opinião</a>
+    </nav>
+    <div class="progress" id="progress"></div>
+  </div>
+</header>
+
+<main>
+<!-- ================= INÍCIO ================= -->
+<section class="hero" id="inicio">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Português · Módulo 8 · Poetas Contemporâneos</p>
+    <h1 id="title"><span class="w">Soneto</span> <span class="w">científico</span> <i class="w">a</i> <span class="coxo">fingir</span></h1>
+    <p class="by">um poema de <b>Ana Luísa Amaral</b> (1956–2022)</p>
+    <p class="meta">[Nomes do grupo] · [Turma] · Escola Secundária da Boa Nova · dezembro 2026</p>
+    <div class="hint">
+      <a class="btn solid" href="#escolha">Começar</a>
+      <a class="btn" href="#poema">Ir direto ao poema</a>
+      <span class="keys">Usa <kbd>←</kbd> <kbd>→</kbd> para mudar de secção · mexe o rato no céu</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESCOLHA ================= -->
+<section id="escolha">
+  <div class="wrap">
+    <p class="eyebrow">1 · 2 — Seleção e razões da escolha</p>
+    <h2>Porque escolhemos <em>este</em> poema</h2>
+    <p class="lede">Entre Miguel Torga, Eugénio de Andrade, Ana Luísa Amaral e Manuel Alegre, escolhemos um poema que fala de amor… mas que afinal fala de escrever. Clica em cada razão.</p>
+    <div class="reasons">
+      <button class="reason" aria-expanded="false"><span class="dot" style="background:var(--red)"></span><h3>A poeta é da nossa terra</h3><p>Ana Luísa Amaral viveu em Leça da Palmeira, onde fica a nossa escola. Sentimos a poesia dela mais perto de nós.</p><span class="more">ver porquê +</span></button>
+      <button class="reason" aria-expanded="false"><span class="dot" style="background:var(--yellow)"></span><h3>Tem humor</h3><p>O poema goza com as regras e consigo próprio: «(esta rimou, mas foi só por acaso)». Gostámos dele logo à primeira leitura.</p><span class="more">ver porquê +</span></button>
+      <button class="reason" aria-expanded="false"><span class="dot" style="background:var(--sky)"></span><h3>Mexe no soneto que já estudámos</h3><p>Conhecíamos os sonetos de Camões. Aqui vemos uma poeta de hoje a «desmontar» essa forma antiga.</p><span class="more">ver porquê +</span></button>
+      <button class="reason" aria-expanded="false"><span class="dot" style="background:var(--mint)"></span><h3>Defende a liberdade</h3><p>A mensagem é que cada pessoa deve poder escrever e falar à sua maneira, sem se «dobrar» às regras.</p><span class="more">ver porquê +</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POETA ================= -->
+<section id="poeta">
+  <div class="wrap">
+    <p class="eyebrow">3 — Nota biobibliográfica</p>
+    <h2>Ana Luísa Amaral, <em>uma vida em versos</em></h2>
+    <p class="lede">Percorre a linha do tempo: clica em cada ano.</p>
+    <div class="tl">
+      <div class="tl-line" id="tlLine"></div>
+    </div>
+    <div class="tl-card" id="tlCard" aria-live="polite"></div>
+    <div class="facts">
+      <span class="fact"><b>+30</b> livros: poesia, teatro, ficção e infantil</span>
+      <span class="fact">Obra publicada em <b>+10</b> países</span>
+      <span class="fact">Professora na <b>Faculdade de Letras do Porto</b></span>
+      <span class="fact">Grande Prémio de Poesia <b>APE</b></span>
+      <span class="fact">Prémio <b>Rómulo de Carvalho / António Gedeão</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POEMA ================= -->
+<section id="poema">
+  <div class="wrap">
+    <p class="eyebrow">4 · 5 — Análise e leitura expressiva</p>
+    <h2>O poema, <em>verso a verso</em></h2>
+    <p class="lede">Escolhe uma lente e clica em qualquer verso para ver a explicação.</p>
+    <div class="modes" role="group" aria-label="Modo de leitura">
+      <button class="mode" data-mode="ler" aria-pressed="true">Ler e explorar</button>
+      <button class="mode" data-mode="recursos" aria-pressed="false">Recursos expressivos</button>
+      <button class="mode" data-mode="rima" aria-pressed="false">Rima</button>
+      <button class="mode" data-mode="metrica" aria-pressed="false">Métrica</button>
+      <button class="mode" data-mode="leitura" aria-pressed="false">Leitura expressiva</button>
+    </div>
+    <p class="mode-help" id="modeHelp"></p>
+    <div class="poem-grid">
+      <div class="paper" id="paper">
+        <h3>Soneto científico a fingir</h3>
+        <div id="poemBody"></div>
+        <div id="extra"></div>
+        <p class="src">Ana Luísa Amaral, <i>Inversos, poesia 1990–2010</i>, Lisboa, Dom Quixote, 2010, p. 215.</p>
+      </div>
+      <aside class="note" id="note" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMA ================= -->
+<section id="forma">
+  <div class="wrap">
+    <p class="eyebrow">4 — Estrutura externa</p>
+    <h2>Um soneto… <em>a fingir</em></h2>
+    <p class="lede">Compara a forma de um soneto clássico com a deste poema. Cada barra é um verso; a letra mostra a rima.</p>
+    <div class="forma">
+      <div>
+        <div class="toggle" role="group" aria-label="Forma">
+          <button data-f="classico" aria-pressed="true">Soneto clássico</button>
+          <button data-f="fingir" aria-pressed="false">Soneto a fingir</button>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div>
+        <div class="stats" id="stats"></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LINHAS ================= -->
+<section id="linhas">
+  <div class="wrap">
+    <p class="eyebrow">4 — Grandes linhas temáticas</p>
+    <h2>Quatro maneiras de <em>ler</em> o poema</h2>
+    <p class="lede">Vira cada cartão para ver como o poema se liga a cada linha temática.</p>
+    <div class="flips">
+      <button class="flip" aria-pressed="false"><div class="in"><div class="f"><span class="tap">virar ↻</span><h3>Arte poética</h3><span class="q">«Só não vejo vantagens pela rima.»</span></div><div class="b"><h4>Arte poética</h4><p>É um poema sobre como se faz um poema. Discute a forma, a rima, os tercetos e o mote, e defende a liberdade de criar. É a linha mais forte do poema.</p></div></div></button>
+      <button class="flip" aria-pressed="false"><div class="in"><div class="f"><span class="tap">virar ↻</span><h3>Figurações do poeta</h3><span class="q">«Se me dobro demais por ser mulher»</span></div><div class="b"><h4>Figurações do poeta</h4><p>O «eu» é uma mulher poeta que não se quer «dobrar» às regras. O poeta é um fingidor: o verso é «a mentira que é o verso», e o título diz «a fingir».</p></div></div></button>
+      <button class="flip" aria-pressed="false"><div class="in"><div class="f"><span class="tap">virar ↻</span><h3>Tradição literária</h3><span class="q">«Dar o mote ao amor. Glosar o tema»</span></div><div class="b"><h4>Tradição literária</h4><p>Retoma o soneto de Camões e Bocage, o mote e a glosa da poesia antiga e o amor como tema clássico. Ecoa Pessoa: «O poeta é um fingidor».</p></div></div></button>
+      <button class="flip" aria-pressed="false"><div class="in"><div class="f"><span class="tap">virar ↻</span><h3>Representações do contemporâneo</h3><span class="q">«em vez de verso ou linha devastada?»</span></div><div class="b"><h4>Representações do contemporâneo</h4><p>Verso livre («linha devastada»), humor, linguagem do dia a dia e uma voz feminina que exige falar à sua maneira. O antigo e o novo convivem.</p></div></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <div class="wrap">
+    <p class="eyebrow">Desafio para a turma</p>
+    <h2>Qual é o <em>recurso</em>?</h2>
+    <p class="lede">Sete versos, sete recursos expressivos. A turma escolhe a resposta.</p>
+    <div class="quiz">
+      <div class="qcard" id="qcard"></div>
+      <div class="score"><div class="k" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Pontuação</div><div class="v" id="qscore">0<span>/7</span></div><div class="pips" id="pips"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPINIÃO ================= -->
+<section id="opiniao">
+  <div class="wrap">
+    <p class="eyebrow">6 — A opinião do grupo</p>
+    <h2>O que achámos <em>e para que serve</em> a poesia</h2>
+    <div class="op">
+      <div>
+        <p><b>Surpreendeu-nos.</b> Estávamos à espera de um poema de amor e encontrámos um texto divertido sobre escrever poesia.</p>
+        <p><b>Fez-nos pensar.</b> As regras são úteis, mas não nos podem impedir de ser quem somos, na escrita e na vida.</p>
+        <p><b>Gostámos muito.</b> É curto, tem humor e é ótimo para ler em voz alta. Mostra que a poesia de hoje pode ser leve e séria ao mesmo tempo.</p>
+      </div>
+      <div class="serve">
+        <p style="margin:0 0 4px;color:var(--yellow);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase">A poesia é «nem útil nem moral»… mas serve para:</p>
+        <button aria-expanded="false"><div class="h">Dar voz</div><div class="t">Os poetas dizem o que muitos sentem e não sabem explicar, e dão voz a quem durante muito tempo não a teve, como as mulheres poetas.</div></button>
+        <button aria-expanded="false"><div class="h">Fazer pensar</div><div class="t">Um poema obriga-nos a parar, a olhar o mundo de outra forma e a pôr as regras em causa.</div></button>
+        <button aria-expanded="false"><div class="h">Guardar a língua</div><div class="t">A poesia mantém viva a língua portuguesa e liga-nos a Camões, a Pessoa e aos poetas de hoje.</div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finale" id="fim">
+  <span class="sun" aria-hidden="true"></span><span class="sun2" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="big">E se não tem tercetos,<br><i>paciência.</i></p>
+    <p>A poesia não tem de ser útil para ser importante. Obrigado pela atenção. Perguntas?</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Trabalho de grupo · Português, módulo 8 · Fontes: manual de Português (p. 186) e Ana Luísa Amaral, <i>Inversos, poesia 1990–2010</i>, Dom Quixote, 2010.</div></footer>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------------- céu da abertura ---------------- */
+  const cv = $('#sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, mouse = { x: -999, y: -999 }, t0 = performance.now();
+  const dots = [];
+  function size() {
+    const r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seed() {
+    dots.length = 0;
+    const n = Math.round(Math.min(160, W / 7));
+    for (let i = 0; i < n; i++) {
+      const u = i / n;
+      dots.push({ u, ox: 0, oy: 0, r: 1.5 + Math.random() * 2.6, ph: Math.random() * 6.28, c: Math.random() < 0.7 ? '#F4C430' : (Math.random() < 0.5 ? '#7FD6B5' : '#F3ECDD') });
+    }
+  }
+  function curve(u, t) {
+    // uma espiral de pontos a dançar pelo céu, como um caminho de bailarina
+    const cx = W * 0.72, cy = H * 0.5;
+    const a = u * Math.PI * 3.2 + t * 0.00015;
+    const rad = Math.min(W, H) * (0.12 + u * 0.34);
+    return { x: cx + Math.cos(a) * rad * 1.15, y: cy + Math.sin(a) * rad * 0.85 };
+  }
+  function draw(now) {
+    const t = reduce ? 0 : now - t0;
+    ctx.clearRect(0, 0, W, H);
+    // linha vertical fina
+    ctx.strokeStyle = 'rgba(10,18,64,0.85)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W * 0.62, H * 0.08);
+    ctx.bezierCurveTo(W * 0.6, H * 0.4, W * 0.66, H * 0.6, W * 0.63, H * 0.94); ctx.stroke();
+    // círculo vermelho (o «coração» do poema)
+    const bob = reduce ? 0 : Math.sin(t * 0.0012) * 8;
+    const hx = W * 0.8 + (mouse.x > 0 ? (mouse.x - W * 0.8) * 0.03 : 0), hy = H * 0.62 + bob + (mouse.y > 0 ? (mouse.y - H * 0.62) * 0.03 : 0);
+    ctx.fillStyle = '#E0402F'; ctx.beginPath(); ctx.arc(hx, hy, Math.min(W, H) * 0.11, 0, Math.PI * 2); ctx.fill();
+    // lua meio escura
+    const mx = W * 0.9, my = H * 0.2, mr = Math.min(W, H) * 0.05;
+    ctx.fillStyle = '#0A1240'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#F3ECDD'; ctx.beginPath(); ctx.arc(mx, my, mr, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    // pontos
+    for (const d of dots) {
+      const p = curve(d.u, t);
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, dist = Math.hypot(dx, dy);
+      if (dist < 120) { const f = (120 - dist) / 120; d.ox += (dx / (dist || 1)) * f * 6; d.oy += (dy / (dist || 1)) * f * 6; }
+      d.ox *= 0.92; d.oy *= 0.92;
+      const tw = reduce ? 1 : 0.6 + 0.4 * Math.sin(t * 0.003 + d.ph);
+      ctx.globalAlpha = tw; ctx.fillStyle = d.c;
+      ctx.beginPath(); ctx.arc(p.x + d.ox, p.y + d.oy, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  const hero = $('#inicio');
+  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  window.addEventListener('resize', () => { size(); seed(); if (reduce) draw(0); });
+  size(); seed(); requestAnimationFrame(draw);
+
+  /* ---------------- navegação ---------------- */
+  const sections = $$('main > section');
+  const links = $$('#nav a');
+  function current() {
+    const y = window.scrollY + 120; let idx = 0;
+    sections.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+    return idx;
+  }
+  function onScroll() {
+    const i = current(), id = sections[i].id;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    $('#progress').style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  window.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return;
+    let d = 0;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') d = 1;
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') d = -1;
+    if (!d) return;
+    e.preventDefault();
+    const i = Math.max(0, Math.min(sections.length - 1, current() + d));
+    sections[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------------- razões ---------------- */
+  $$('.reason').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')));
+  $$('.serve button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')));
+  $$('.flip').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
+
+  /* ---------------- linha do tempo ---------------- */
+  const TL = [
+    { y: 1956, pos: 0, lb: 'Nasce', h: 'Nasce em Lisboa', p: 'Ana Luísa Amaral nasce em Lisboa a 5 de abril de 1956. Ainda criança, muda-se para Leça da Palmeira, onde vai viver grande parte da vida.' },
+    { y: 1990, pos: 0.39, lb: '1.º livro', h: 'Minha Senhora de Quê', p: 'Publica o primeiro livro de poesia. Na altura já era professora de literatura inglesa e norte-americana na Faculdade de Letras do Porto, onde estudou a poeta Emily Dickinson.' },
+    { y: 2010, pos: 0.73, lb: 'Inversos', h: 'Inversos, poesia 1990–2010', p: 'Reúne vinte anos de poesia num só livro. É aqui que está o «Soneto científico a fingir», na página 215.' },
+    { y: 2021, pos: 0.88, lb: 'Prémio', h: 'Prémio Rainha Sofia', p: 'Recebe o Prémio Rainha Sofia de Poesia Ibero-Americana, um dos prémios de poesia mais importantes em português e espanhol.' },
+    { y: 2022, pos: 1, lb: 'Morre', h: 'Morre no Porto', p: 'Morre no Porto em agosto de 2022, deixando mais de três dezenas de livros traduzidos em mais de dez países.' }
+  ];
+  const tlLine = $('#tlLine'), tlCard = $('#tlCard');
+  TL.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'tl-pt'; b.style.left = `calc(45px + (100% - 90px) * ${e.pos})`;
+    b.innerHTML = `<span class="yr">${e.y}</span><span class="c"></span><span class="lb">${e.lb}</span>`;
+    b.setAttribute('aria-label', `${e.y}: ${e.h}`);
+    b.addEventListener('click', () => showTL(i));
+    tlLine.appendChild(b);
+  });
+  function showTL(i) {
+    $$('.tl-pt').forEach((b, j) => b.classList.toggle('on', i === j));
+    const e = TL[i];
+    tlCard.innerHTML = `<div class="big">${e.y}</div><div><h3>${e.h}</h3><p>${e.p}</p></div>`;
+  }
+  showTL(2);
+
+  /* ---------------- o poema ---------------- */
+  const V = [
+    'Dar o mote ao amor. Glosar o tema', 'tantas vezes que assuste o pensamento.', 'Se for antigo, seja. Mas é belo', 'e como a arte: nem útil nem moral.',
+    'Que me interessa que seja por soneto', 'em vez de verso ou linha devastada?', 'O soneto é antigo? Pois que seja:', 'também o mundo é e ainda existe.',
+    'Só não vejo vantagens pela rima.', 'Dir-me-ão que é limite: deixa ser.', 'Se me dobro demais por ser mulher', '(esta rimou, mas foi só por acaso)',
+    'Se me dobro demais, dizia eu,', 'não consigo falar-me como devo,', 'ou seja, na mentira que é o verso,', 'ou seja, na mentira do que mostro.',
+    'E se é soneto coxo, não faz mal.', 'E se não tem tercetos, paciência:', 'dar o mote ao amor, glosar o tema,', 'e depois desviar. Isso é ciência!'
+  ];
+  const NOTES = [
+    { tag: 'Mote e glosa', p: ['«Dar o mote» e «glosar» são palavras da poesia antiga: o mote é o tema dado e a glosa desenvolve-o. O tema anunciado é o amor.', 'Este verso vai voltar quase igual no verso 19, fechando o poema em círculo.'] },
+    { tag: 'Hipérbole', p: ['O amor foi cantado tantas vezes que até «assusta o pensamento». A poeta sabe que o tema já está muito gasto.'] },
+    { tag: 'Frases curtas', p: ['«Se for antigo, seja.» Aceita que o tema é antigo, sem dramas. Os pontos finais a meio do verso dão um ritmo de conversa.'] },
+    { tag: 'Comparação', p: ['O amor é belo «como a arte», que não tem de ser «útil» nem «moral». A arte vale por si mesma, não precisa de servir para nada.'] },
+    { tag: 'Interrogação retórica', p: ['A pergunta não espera resposta: serve para mostrar que a forma do poema pouco importa.'] },
+    { tag: 'Metáfora', p: ['«Linha devastada» é uma imagem do verso livre, partido e sem regras, típico da poesia moderna.', 'O poema põe lado a lado o soneto (antigo) e o verso livre (contemporâneo).'] },
+    { tag: 'Pergunta e resposta', p: ['A poeta faz a pergunta e responde logo: «Pois que seja». É como se falasse com o leitor.'] },
+    { tag: 'Comparação', p: ['O soneto é antigo, mas o mundo também é, e «ainda existe». O que é antigo não perde o valor.'] },
+    { tag: 'Arte poética', p: ['Primeira regra recusada: a rima. A poeta não vê vantagem nenhuma em rimar por obrigação.'] },
+    { tag: 'Linguagem coloquial', p: ['«Dir-me-ão que é limite: deixa ser.» Antecipa a crítica de quem defende as regras e responde à maneira do dia a dia.'] },
+    { tag: 'Voz feminina', p: ['«Por ser mulher»: o sujeito poético é uma mulher, que não quer «dobrar-se» às regras, nem da poesia nem da sociedade.', 'Repara: «mulher» rima com «ser», do verso anterior.'] },
+    { tag: 'Parêntese (metapoesia)', p: ['A poeta comenta o próprio poema: rimou, mas «foi só por acaso». É humor, e prova que a rima não é obrigatória.'] },
+    { tag: 'Anáfora', p: ['«Se me dobro demais» repete o início do verso 11. A repetição insiste no peso das regras. «Dizia eu» retoma a conversa interrompida pelo parêntese.'] },
+    { tag: 'Exprimir-se', p: ['Se se dobrar demais às regras, não consegue «falar-se» como deve, ou seja, exprimir quem é.'] },
+    { tag: 'Paradoxo', p: ['Falar «como deve» é falar «na mentira que é o verso». A verdade chega através do fingimento, como em Pessoa: «O poeta é um fingidor».'] },
+    { tag: 'Anáfora', p: ['«Ou seja, na mentira» repete-se no verso anterior. A poesia mostra uma versão de nós, nunca a realidade toda.'] },
+    { tag: 'Metáfora', p: ['Um «soneto coxo» é um soneto imperfeito, como alguém que coxeia. E «não faz mal»: a imperfeição é aceite com tranquilidade.'] },
+    { tag: 'Subversão do soneto', p: ['Um soneto tem dois tercetos. Este não tem nenhum, e a resposta é: «paciência». «Paciência» rima com «ciência», no último verso.'] },
+    { tag: 'Repetição circular', p: ['O verso 1 regressa quase igual. O poema fecha em círculo, como uma glosa clássica… mas só até ao verso seguinte.'] },
+    { tag: 'Ironia', p: ['«E depois desviar. Isso é ciência!» Chamar ciência a desviar-se das regras é irónico. Explica o título: a única fórmula deste soneto é a liberdade.'] }
+  ];
+  const RC = {
+    0: [['Dar o mote ao amor', 'repeticao']],
+    3: [['e como a arte', 'comparacao']],
+    4: [['Que me interessa que seja por soneto', 'interrogacao']],
+    5: [['em vez de verso ou ', 'interrogacao'], ['linha devastada?', 'metafora']],
+    7: [['também o mundo é e ainda existe', 'comparacao']],
+    10: [['Se me dobro demais', 'anafora']],
+    11: [['(esta rimou, mas foi só por acaso)', 'parentese']],
+    12: [['Se me dobro demais', 'anafora']],
+    14: [['ou seja,', 'anafora'], ['na mentira que é o verso', 'paradoxo']],
+    15: [['ou seja,', 'anafora']],
+    16: [['soneto coxo', 'metafora']],
+    18: [['dar o mote ao amor', 'repeticao']],
+    19: [['Isso é ciência!', 'ironia']]
+  };
+  const RC_INFO = {
+    metafora: ['Metáfora', 'var(--red)'], interrogacao: ['Interrogação retórica', '#3F7FD6'], comparacao: ['Comparação', '#2E9C74'],
+    anafora: ['Anáfora', '#D9701E'], parentese: ['Parêntese', '#D9608A'], paradoxo: ['Paradoxo', '#7C55D6'],
+    repeticao: ['Repetição circular', '#C99A08'], ironia: ['Ironia', 'var(--blue)']
+  };
+  const RHYME = { 0: ['tema', 't', 'T'], 9: ['ser', 'a', 'A'], 10: ['mulher', 'a', 'A'], 17: ['paciência', 'b', 'B'], 18: ['tema', 't', 'T'], 19: ['ciência', 'b', 'B'] };
+  const SCAN = {
+    0: ['Dar', 'o', 'mo', 'te ao', 'a', 'mor.', 'Glo', 'sar', 'o', 'te', '(ma)'],
+    2: ['Se', 'for', 'an', 'ti', 'go,', 'se', 'ja.', 'Mas', 'é', 'be', '(lo)'],
+    6: ['O', 'so', 'ne', 'to é', 'an', 'ti', 'go?', 'Pois', 'que', 'se', '(ja)'],
+    17: ['E', 'se', 'não', 'tem', 'ter', 'ce', 'tos,', 'pa', 'ci', 'ên', '(cia)'],
+    19: ['e', 'de', 'pois', 'des', 'vi', 'ar.', 'I', 'sso é', 'ci', 'ên', '(cia)']
+  };
+  const READ = {
+    emph: { 10: 'por ser mulher', 14: 'na mentira que é o verso', 16: 'não faz mal', 19: 'Isso é ciência!' },
+    whisper: 11, rise: { 5: true, 6: 'antigo?' }
+  };
+  const HELP = {
+    ler: 'Clica num verso: a explicação aparece ao lado. Podes andar verso a verso com os botões «anterior» e «seguinte».',
+    recursos: 'Os recursos expressivos estão sublinhados com cores. Clica numa cor da legenda para ver só esse recurso.',
+    rima: 'Quase não há rima: só «ser / mulher» (A) e «paciência / ciência» (B). «Tema» repete-se no 1.º e no 19.º verso (T).',
+    metrica: 'Os versos são decassílabos, como no soneto clássico: contam-se as sílabas até à última tónica (a vermelho). Os versos marcados mostram a contagem.',
+    leitura: 'Guia para ler em voz alta: | = pausa, ↗ = subir a voz, sublinhado = dar força, texto pequeno = dizer mais baixo, como um aparte.'
+  };
+  let mode = 'ler', sel = 0, filter = null;
+
+  function wrap(html, sub, open, close = '</span>', fromEnd = false) {
+    const i = fromEnd ? html.lastIndexOf(sub) : html.indexOf(sub);
+    if (i < 0) return html;
+    return html.slice(0, i) + open + sub + close + html.slice(i + sub.length);
+  }
+  function verseHTML(i) {
+    let h = V[i], r = '';
+    if (mode === 'recursos' && RC[i]) RC[i].forEach(([s, c]) => { h = wrap(h, s, `<span class="rc ${c}${filter === c ? ' on' : ''}" data-rc="${c}">`); });
+    if (mode === 'rima') { if (RHYME[i]) { h = wrap(h, RHYME[i][0], `<span class="rh ${RHYME[i][1]}">`, '</span>', true); r = RHYME[i][2]; } else r = '·'; }
+    if (mode === 'metrica' && SCAN[i]) {
+      h = SCAN[i].map((s, k) => `<span class="syl${k === 9 ? ' t' : ''}${k === 10 ? ' x' : ''}">${s}</span>`).join('') + '<span class="cnt">10</span>';
+    }
+    if (mode === 'leitura') {
+      h = h.replace(/([.:?]) (?=\S)/g, '$1 <span class="pause">|</span> ');
+      if (READ.emph[i]) h = wrap(h, READ.emph[i], '<span class="emph">');
+      if (i === READ.whisper) h = `<span class="whisper">${h}</span>`;
+      if (i === 5) h += '<span class="rise">↗</span>';
+      if (i === 6) h = wrap(h, 'antigo?', '<span>', '</span><span class="rise">↗</span>');
+    }
+    return { h, r };
+  }
+  function renderPoem() {
+    const body = $('#poemBody'); let out = '';
+    for (let s = 0; s < 5; s++) {
+      out += '<div class="stanza">';
+      for (let k = 0; k < 4; k++) {
+        const i = s * 4 + k, { h, r } = verseHTML(i);
+        let dim = false;
+        if (mode === 'metrica' && !SCAN[i]) dim = true;
+        if (mode === 'recursos' && filter && !(RC[i] || []).some(x => x[1] === filter)) dim = true;
+        out += `<button class="verse${i === sel ? ' sel' : ''}${dim ? ' dim' : ''}" data-i="${i}" aria-label="Verso ${i + 1}"><span class="n">${i + 1}</span><span>${h}</span><span class="r">${r}</span></button>`;
+      }
+      out += '</div>';
+    }
+    body.innerHTML = out;
+    $('#paper').classList.toggle('filtering', mode === 'recursos' && !!filter);
+    const ex = $('#extra');
+    if (mode === 'recursos') {
+      ex.innerHTML = '<div class="legend">' + Object.entries(RC_INFO).map(([k, [n, c]]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}"><i style="background:${c}"></i>${n}</button>`).join('') + '</div>';
+    } else if (mode === 'leitura') {
+      ex.innerHTML = '<div class="player"><button class="btn" id="play">▶ Ouvir o poema</button><button class="btn" id="stop" hidden>■ Parar</button><small id="voiceInfo">Usa a voz do computador. O grupo deve ler ao vivo!</small></div>';
+      $('#play').addEventListener('click', play); $('#stop').addEventListener('click', stop);
+    } else ex.innerHTML = '';
+  }
+  function renderNote() {
+    const n = NOTES[sel], note = $('#note');
+    let extra = '';
+    if (mode === 'recursos' && RC[sel]) extra = '<p>' + RC[sel].map(x => `<b style="color:var(--paper)">${RC_INFO[x[1]][0]}</b>`).join(' · ') + '</p>';
+    if (mode === 'metrica') extra = SCAN[sel] ? '<p><b style="color:var(--paper)">10 sílabas métricas.</b> A sílaba entre parênteses fica depois da última tónica e não se conta.</p>' : '<p>Escolhe um dos versos marcados (1, 3, 7, 18 ou 20) para ver a contagem das sílabas.</p>';
+    if (mode === 'rima') extra = RHYME[sel] ? `<p><b style="color:var(--paper)">Rima ${RHYME[sel][2]}</b>: «${RHYME[sel][0]}».</p>` : '<p>Verso sem rima (verso branco).</p>';
+    note.innerHTML = `<span class="tag">Verso ${sel + 1} · ${n.tag}</span><blockquote>«${V[sel]}»</blockquote>${n.p.map(t => `<p>${t}</p>`).join('')}${extra}<div class="nav2"><button id="prev">← anterior</button><button id="next">seguinte →</button></div>`;
+    $('#prev').addEventListener('click', () => pick(Math.max(0, sel - 1)));
+    $('#next').addEventListener('click', () => pick(Math.min(19, sel + 1)));
+    note.classList.remove('flash'); void note.offsetWidth; note.classList.add('flash');
+  }
+  function pick(i) { sel = i; renderPoem(); renderNote(); }
+  $('#poemBody').addEventListener('click', e => { const b = e.target.closest('.verse'); if (b) pick(+b.dataset.i); });
+  $('#extra').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { filter = filter === c.dataset.f ? null : c.dataset.f; renderPoem(); } });
+  $$('.mode').forEach(b => b.addEventListener('click', () => {
+    stop(); mode = b.dataset.mode; filter = null;
+    $$('.mode').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $('#modeHelp').textContent = HELP[mode];
+    if (mode === 'metrica' && !SCAN[sel]) sel = 0;
+    renderPoem(); renderNote();
+  }));
+  $('#modeHelp').textContent = HELP.ler;
+  renderPoem(); renderNote();
+
+  /* leitura em voz alta */
+  let speaking = false;
+  function voice() {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    return vs.find(v => /pt[-_]PT/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null;
+  }
+  function highlight(i) { $$('.verse').forEach(b => b.classList.toggle('speaking', +b.dataset.i === i)); }
+  function play() {
+    if (!('speechSynthesis' in window)) { $('#voiceInfo').textContent = 'Este navegador não tem leitura em voz alta. Lê o poema ao vivo!'; return; }
+    stop(); speaking = true; $('#play').hidden = true; $('#stop').hidden = false;
+    const v = voice();
+    if (!v) $('#voiceInfo').textContent = 'Não encontrei uma voz portuguesa; vai usar a voz disponível.';
+    V.forEach((txt, i) => {
+      const u = new SpeechSynthesisUtterance(txt.replace(/[()]/g, ''));
+      if (v) u.voice = v; u.lang = v ? v.lang : 'pt-PT';
+      u.rate = i === 11 ? 1.05 : 0.88; u.pitch = i === 11 ? 0.9 : 1; u.volume = i === 11 ? 0.7 : 1;
+      u.onstart = () => highlight(i);
+      if (i === 19) u.onend = () => stop();
+      speechSynthesis.speak(u);
+    });
+  }
+  function stop() {
+    if (speaking && 'speechSynthesis' in window) speechSynthesis.cancel();
+    speaking = false; highlight(-1);
+    const p = $('#play'), s = $('#stop'); if (p) p.hidden = false; if (s) s.hidden = true;
+  }
+  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+  /* ---------------- forma ---------------- */
+  const CL = { groups: [4, 4, 3, 3], rh: 'ABBAABBACDCDCD'.split('') };
+  const FG = { groups: [4, 4, 4, 4, 4], rh: V.map((_, i) => RHYME[i] ? RHYME[i][2] : '—') };
+  const bars = $('#bars');
+  for (let i = 0; i < 20; i++) { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = '<span class="l"></span><span class="t"></span>'; bars.appendChild(d); }
+  const clsFor = { A: 'ra', B: 'rb', C: 'rc2', D: 'rd', T: 're' };
+  function layout(which) {
+    const L = which === 'classico' ? CL : FG, bh = 22, gapV = 4, gapS = 18;
+    const nb = $$('.bar', bars); let y = 0, idx = 0;
+    L.groups.forEach(g => { for (let k = 0; k < g; k++) { const b = nb[idx]; b.style.top = y + 'px'; b.style.opacity = 1; const l = L.rh[idx]; b.className = 'bar ' + (clsFor[l] || ''); b.querySelector('.l').textContent = l; b.querySelector('.t').textContent = which === 'classico' ? 'verso decassílabo' : V[idx]; y += bh + gapV; idx++; } y += gapS; });
+    for (; idx < 20; idx++) { nb[idx].style.opacity = 0; nb[idx].style.top = (y - 30) + 'px'; }
+    bars.style.height = y + 'px';
+    const S = which === 'classico'
+      ? [['Versos', '14', 'sempre catorze', ''], ['Estrofes', '4', '2 quadras + 2 tercetos', ''], ['Rima', 'ABBA', 'regular, com esquema fixo', ''], ['Métrica', '10', 'sílabas por verso (decassílabo)', '']]
+      : [['Versos', '20', 'seis a mais', 'diff'], ['Estrofes', '5', '5 quadras, nenhum terceto', 'diff'], ['Rima', '2 pares', 'ser/mulher · paciência/ciência', 'diff'], ['Métrica', '10', 'mantém o decassílabo', 'same']];
+    $('#stats').innerHTML = S.map(([k, v, d, c]) => `<div class="stat ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
+    $('#verdict').textContent = which === 'classico' ? 'Assim é o soneto de Camões: catorze versos, rima certa e dois tercetos no fim.' : '«E se não tem tercetos, paciência»: guarda o ritmo do soneto, mas parte todas as outras regras.';
+  }
+  $$('.toggle button').forEach(b => b.addEventListener('click', () => { $$('.toggle button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); layout(b.dataset.f); }));
+  layout('classico');
+
+  /* ---------------- quiz ---------------- */
+  const Q = [
+    { q: 'E se é soneto coxo, não faz mal.', a: 'Metáfora', o: ['Metáfora', 'Comparação', 'Anáfora', 'Ironia'], e: 'O soneto sem tercetos é «coxo», como alguém que coxeia: imperfeito de propósito.' },
+    { q: 'Que me interessa que seja por soneto / em vez de verso ou linha devastada?', a: 'Interrogação retórica', o: ['Paradoxo', 'Interrogação retórica', 'Parêntese', 'Metáfora'], e: 'A pergunta não espera resposta: mostra que a forma pouco importa.' },
+    { q: 'Mas é belo / e como a arte: nem útil nem moral.', a: 'Comparação', o: ['Ironia', 'Anáfora', 'Comparação', 'Paradoxo'], e: '«Como a arte»: o amor, tal como a arte, vale por si.' },
+    { q: 'Se me dobro demais por ser mulher (…) / Se me dobro demais, dizia eu,', a: 'Anáfora', o: ['Anáfora', 'Metáfora', 'Comparação', 'Interrogação retórica'], e: 'A mesma expressão repete-se no início de versos para insistir na ideia.' },
+    { q: '(esta rimou, mas foi só por acaso)', a: 'Parêntese', o: ['Ironia', 'Parêntese', 'Paradoxo', 'Anáfora'], e: 'A poeta comenta o próprio poema, como um aparte, com humor.' },
+    { q: 'não consigo falar-me como devo, / ou seja, na mentira que é o verso,', a: 'Paradoxo', o: ['Comparação', 'Metáfora', 'Paradoxo', 'Parêntese'], e: 'Dizer a verdade através da «mentira»: ideias que parecem contraditórias, como no fingimento de Pessoa.' },
+    { q: 'e depois desviar. Isso é ciência!', a: 'Ironia', o: ['Anáfora', 'Ironia', 'Interrogação retórica', 'Comparação'], e: 'Chamar «ciência» a desviar-se das regras é dizer o contrário do que se pensa: ironia.' }
+  ];
+  let qi = 0, qs = 0; const res = [];
+  function renderQ() {
+    const card = $('#qcard');
+    if (qi >= Q.length) {
+      card.innerHTML = `<div class="qn">FIM DO DESAFIO</div><blockquote>${qs === 7 ? 'Perfeito! Isso é ciência!' : qs >= 5 ? 'Muito bem! Quase sem desvios.' : 'E se não acertaram todas… paciência!'}</blockquote><p>A turma acertou <b>${qs} de 7</b>.</p><div class="qnext"><button class="btn" id="again">Jogar outra vez</button></div>`;
+      $('#again').addEventListener('click', () => { qi = 0; qs = 0; res.length = 0; renderQ(); });
+    } else {
+      const x = Q[qi];
+      card.innerHTML = `<div class="qn">PERGUNTA ${qi + 1} DE ${Q.length}</div><blockquote>«${x.q}»</blockquote><div class="opts">${x.o.map(o => `<button class="opt">${o}</button>`).join('')}</div><div class="feedback" id="fb" aria-live="polite"></div><div class="qnext" id="qn" hidden><button class="btn" id="nextQ">${qi === Q.length - 1 ? 'Ver resultado' : 'Próxima pergunta →'}</button></div>`;
+      $$('.opt', card).forEach(b => b.addEventListener('click', () => answer(b)));
+    }
+    $('#qscore').innerHTML = `${qs}<span>/7</span>`;
+    $('#pips').innerHTML = Q.map((_, i) => `<span class="pip ${res[i] === true ? 'ok' : res[i] === false ? 'no' : ''}${i === qi ? ' cur' : ''}"></span>`).join('');
+  }
+  function answer(b) {
+    const x = Q[qi], ok = b.textContent === x.a;
+    $$('.opt').forEach(o => { o.disabled = true; if (o.textContent === x.a) o.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    if (ok) qs++; res[qi] = ok;
+    $('#fb').innerHTML = `${ok ? '<b>Certo!</b> ' : `<b>Não foi desta.</b> É <b>${x.a.toLowerCase()}</b>. `}${x.e}`;
+    $('#qn').hidden = false;
+    $('#nextQ').addEventListener('click', () => { qi++; renderQ(); });
+    $('#qscore').innerHTML = `${qs}<span>/7</span>`;
+    $('#pips').innerHTML = Q.map((_, i) => `<span class="pip ${res[i] === true ? 'ok' : res[i] === false ? 'no' : ''}${i === qi ? ' cur' : ''}"></span>`).join('');
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>
