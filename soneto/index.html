@@ -11,13 +11,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 body { margin: 0; } [hidden] { display: none !important; } img { max-width: 100%; }
-/* Layout: uma noite azul à Miró — secções empilhadas como estrofes, o poema no centro, pontos e um círculo vermelho a atravessar tudo. Um só visual (escuro) por escolha. */
+/* Layout: um fundo escuro neutro com as cores de Miró (vermelho, amarelo, um toque de azul) — secções empilhadas como estrofes, o poema no centro, pontos e um círculo vermelho a atravessar tudo. Um só visual (escuro) por escolha. */
 :root {
-  --blue: #1C2F8F;
-  --night: #101A55;
-  --deep: #0A1240;
+  --blue: #2F49C9;
+  --hero: #1E1C21;
+  --night: #16151A;
+  --deep: #0E0D11;
   --paper: #F3ECDD;
-  --muted: #B8C1EC;
+  --muted: #CFC8BC;
   --red: #E0402F;
   --yellow: #F4C430;
   --mint: #7FD6B5;
@@ -56,7 +57,7 @@ h2 em { font-style: italic; font-weight: 400; color: var(--red); }
 .lede { color: var(--muted); max-width: 62ch; font-size: 19px; margin: 0 0 40px; }
 
 /* ---------- barra de topo ---------- */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(10, 18, 64, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(14, 13, 17, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .topbar .wrap { display: flex; align-items: center; gap: 16px; height: 52px; }
 .brand { font-family: var(--display); font-style: italic; font-size: 18px; white-space: nowrap; }
 .brand b { color: var(--red); font-style: normal; }
@@ -68,7 +69,7 @@ h2 em { font-style: italic; font-weight: 400; color: var(--red); }
 @media (max-width: 720px) { .brand { display: none; } .nav { margin-left: 0; } }
 
 /* ---------- abertura ---------- */
-.hero { position: relative; overflow: hidden; background: var(--blue); padding-block: 0; border-top: 0; }
+.hero { position: relative; overflow: hidden; background: var(--hero); padding-block: 0; border-top: 0; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero .wrap { position: relative; padding-block: 96px 88px; min-height: 620px; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .hero .wrap > * { pointer-events: auto; }
@@ -304,7 +305,7 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
     <p class="eyebrow">Português · Módulo 8 · Poetas Contemporâneos</p>
     <h1 id="title"><span class="w">Soneto</span> <span class="w">científico</span> <i class="w">a</i> <span class="coxo">fingir</span></h1>
     <p class="by">um poema de <b>Ana Luísa Amaral</b> (1956–2022)</p>
-    <p class="meta">[Nomes do grupo] · [Turma] · Escola Secundária da Boa Nova · dezembro 2026</p>
+    <p class="meta">Rafael Silveira · Vasco Andreia · Alexandre Teixeira · Marco Pontes · Escola Secundária da Boa Nova · dezembro 2026</p>
     <div class="hint">
       <a class="btn solid" href="#escolha">Começar</a>
       <a class="btn" href="#poema">Ir direto ao poema</a>
@@ -488,7 +489,7 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
     const t = reduce ? 0 : now - t0;
     ctx.clearRect(0, 0, W, H);
     // linha vertical fina
-    ctx.strokeStyle = 'rgba(10,18,64,0.85)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(243,236,221,0.55)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W * 0.62, H * 0.08);
     ctx.bezierCurveTo(W * 0.6, H * 0.4, W * 0.66, H * 0.6, W * 0.63, H * 0.94); ctx.stroke();
     // círculo vermelho (o «coração» do poema)
@@ -497,7 +498,7 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
     ctx.fillStyle = '#E0402F'; ctx.beginPath(); ctx.arc(hx, hy, Math.min(W, H) * 0.11, 0, Math.PI * 2); ctx.fill();
     // lua meio escura
     const mx = W * 0.9, my = H * 0.2, mr = Math.min(W, H) * 0.05;
-    ctx.fillStyle = '#0A1240'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2F49C9'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#F3ECDD'; ctx.beginPath(); ctx.arc(mx, my, mr, -Math.PI / 2, Math.PI / 2); ctx.fill();
     // pontos
     for (const d of dots) {
