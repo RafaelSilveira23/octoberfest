@@ -279,6 +279,54 @@ h2 em { font-style: italic; font-weight: 400; color: var(--red); }
 .finale .sun2 { position: absolute; right: calc(6% + 150px); top: 22%; width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); }
 @media (max-width: 720px) { .finale .sun, .finale .sun2 { display: none; } }
 footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: var(--muted); }
+
+/* ---------- tema ---------- */
+.shift { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 30px; }
+.shift .pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--muted); }
+.shift .pill b { color: var(--paper); font-family: var(--display); font-size: 19px; font-weight: 600; margin-left: 6px; }
+.shift .pill.real { border-color: var(--red); }
+.shift .pill.real b { color: var(--red); }
+.shift .arr { font-family: var(--mono); color: var(--yellow); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px; text-align: left; display: grid; gap: 2px; transition: background 0.2s, border-color 0.2s; }
+.step .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.step .t { font-family: var(--display); font-size: 18px; font-weight: 600; line-height: 1.15; }
+.step:hover { border-color: var(--paper); }
+.step[aria-pressed="true"] { background: var(--paper); color: var(--deep); border-color: var(--paper); }
+.step[aria-pressed="true"] .k { color: var(--red); }
+.tema-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 34px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+.tema-card .vv { font-family: var(--display); font-style: italic; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; margin: 0; }
+.tema-card .vv span { display: block; }
+.tema-card .vv .n { display: inline-block; width: 2.2em; font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--muted); }
+.tema-card h3 { font-family: var(--display); font-size: 26px; font-weight: 600; margin: 0 0 10px; }
+.tema-card p { color: var(--muted); margin: 0 0 18px; }
+.rule { margin-top: 4px; }
+.rule .lbl { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.rule .track { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--sky), var(--yellow) 55%, var(--red)); }
+.rule .dot { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 4px solid var(--deep); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); transition: left 0.55s cubic-bezier(.3, 1.5, .5, 1); }
+@media (max-width: 760px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .step { padding: 10px 6px; } .step .t { display: none; } .tema-card { grid-template-columns: 1fr; gap: 20px; padding: 20px; } }
+
+/* ---------- estilo ---------- */
+.estilo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+.lex h3 { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin: 0 0 10px; }
+.lex .old h3 { color: var(--sky); }
+.lex .now h3 { color: var(--yellow); }
+.lex .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.wchip { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 7px 15px; font-family: var(--display); font-size: 18px; }
+.old .wchip:hover, .old .wchip[aria-pressed="true"] { border-color: var(--sky); background: rgba(142, 200, 255, 0.16); }
+.now .wchip:hover, .now .wchip[aria-pressed="true"] { border-color: var(--yellow); background: rgba(244, 196, 48, 0.16); }
+.lex-out { border-left: 3px solid var(--red); padding: 4px 0 4px 18px; min-height: 92px; }
+.lex-out .vv { font-family: var(--display); font-style: italic; font-size: 24px; line-height: 1.3; margin: 0 0 6px; }
+.lex-out mark { background: none; color: var(--yellow); border-bottom: 2px solid var(--yellow); }
+.lex-out.old-w mark { color: var(--sky); border-color: var(--sky); }
+.lex-out small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.lex-out p { color: var(--muted); margin: 6px 0 0; }
+.traits { display: grid; gap: 12px; }
+.trait { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.trait h3 { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.trait p { margin: 0; color: var(--muted); font-size: 16px; }
+.trait q { font-family: var(--display); font-style: italic; color: var(--paper); quotes: "«" "»"; }
+@media (max-width: 860px) { .estilo { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -290,7 +338,9 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
       <a href="#inicio">Início</a>
       <a href="#escolha">A escolha</a>
       <a href="#poeta">A poetisa</a>
+      <a href="#tema">O tema</a>
       <a href="#poema">O poema</a>
+      <a href="#estilo">O estilo</a>
       <a href="#forma">A forma</a>
       <a href="#linhas">Linhas temáticas</a>
       <a href="#quiz">Desafio</a>
@@ -312,6 +362,7 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
     <div class="hint">
       <a class="btn solid" href="#escolha">Começar</a>
       <a class="btn" href="#poema">Ir direto ao poema</a>
+      <button class="btn" id="heroListen" type="button">▶ Ouvir a nossa leitura</button>
       <span class="keys">Usa <kbd>←</kbd> <kbd>→</kbd> para mudar de secção · mexe o rato no céu</span>
     </div>
   </div>
@@ -352,6 +403,18 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
   </div>
 </section>
 
+<!-- ================= TEMA ================= -->
+<section id="tema">
+  <div class="wrap">
+    <p class="eyebrow">4 a) — Tema e seu desenvolvimento</p>
+    <h2>Promete amor, <em>fala de escrever</em></h2>
+    <p class="lede">O poema anda estrofe a estrofe, cada vez mais longe das regras. Clica em cada estrofe e vê o marcador avançar.</p>
+    <div class="shift"><span class="pill">Tema anunciado <b>o amor</b></span><span class="arr">→</span><span class="pill real">Tema verdadeiro <b>a escrita e a liberdade</b></span></div>
+    <div class="steps" id="steps" role="group" aria-label="Estrofes"></div>
+    <div class="tema-card" id="temaCard" aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- ================= POEMA ================= -->
 <section id="poema">
   <div class="wrap">
@@ -374,6 +437,28 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
         <p class="src">Ana Luísa Amaral, <i>Inversos, poesia 1990–2010</i>, Lisboa, Dom Quixote, 2010, p. 215.</p>
       </div>
       <aside class="note" id="note" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTILO ================= -->
+<section id="estilo">
+  <div class="wrap">
+    <p class="eyebrow">4 d) — Estilo e linguagem da autora</p>
+    <h2>Fala de soneto <em>como quem conversa</em></h2>
+    <p class="lede">A graça do poema está na mistura: palavras técnicas da poesia antiga ao lado de expressões do dia a dia. Clica numa palavra para ver onde aparece.</p>
+    <div class="estilo">
+      <div class="lex">
+        <div class="old"><h3>Palavras da poesia antiga</h3><div class="chips" id="lexOld"></div></div>
+        <div class="now"><h3>Palavras de conversa</h3><div class="chips" id="lexNow"></div></div>
+        <div class="lex-out" id="lexOut" aria-live="polite"></div>
+      </div>
+      <div class="traits">
+        <div class="trait"><h3>Frases curtas e decididas</h3><p>Muitos versos são partidos por pontos finais a meio, como <q>Se for antigo, seja. Mas é belo</q> (v. 3). Dá um tom firme, de quem já decidiu.</p></div>
+        <div class="trait"><h3>Primeira pessoa, voz de mulher</h3><p>Quem fala é um «eu» feminino que se assume: <q>Se me dobro demais por ser mulher</q> (v. 11).</p></div>
+        <div class="trait"><h3>Uma conversa com quem lê</h3><p>Faz perguntas e responde-lhes, e até imagina o que os outros lhe vão dizer: <q>Dir-me-ão que é limite</q> (v. 10).</p></div>
+        <div class="trait"><h3>Humor e ironia</h3><p>Comenta o próprio poema, <q>(esta rimou, mas foi só por acaso)</q> (v. 12), e acaba a chamar «ciência» a desobedecer.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -819,6 +904,51 @@ footer { background: var(--deep); padding-block: 28px; font-size: 13px; color: v
     $('#pips').innerHTML = Q.map((_, i) => `<span class="pip ${res[i] === true ? 'ok' : res[i] === false ? 'no' : ''}${i === qi ? ' cur' : ''}"></span>`).join('');
   }
   renderQ();
+
+  /* ---------------- tema, estrofe a estrofe ---------------- */
+  const TEMA = [
+    ['Aceita o tema gasto', 'Começa por obedecer: dá o mote ao amor, um tema repetido «tantas vezes que assuste o pensamento». O que é antigo pode continuar a ser belo, tal como a arte, que é «nem útil nem moral».', 12],
+    ['Defende o soneto', 'Pouco importa se escreve em soneto ou em verso livre, a «linha devastada». O soneto é antigo, mas o mundo também é, e ainda existe.', 28],
+    ['Recusa a rima', 'Primeira regra deitada fora: a rima não traz vantagens. E aparece a voz de mulher, que não se quer «dobrar» demais. A rima que surge a seguir é «só por acaso».', 52],
+    ['Explica porquê', 'Se se dobrar demais às regras, não consegue falar como deve. E o modo certo de falar é «a mentira que é o verso»: o fingimento da poesia.', 72],
+    ['Desvia de vez', 'Aceita o soneto «coxo» e sem tercetos, repete o primeiro verso e fecha com a grande ideia: a «ciência» é saber a regra e depois desviar. É daqui que vem o título.', 96]
+  ];
+  $('#steps').innerHTML = TEMA.map((t, i) => `<button class="step" data-s="${i}" aria-pressed="${i === 0}"><span class="k">Estrofe ${i + 1}</span><span class="t">${t[0]}</span></button>`).join('');
+  function showStep(s) {
+    $$('#steps .step').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === s ? 'true' : 'false'));
+    const [t, p, pos] = TEMA[s];
+    $('#temaCard').innerHTML = `<p class="vv">${V.slice(s * 4, s * 4 + 4).map((v, k) => `<span><span class="n">${s * 4 + k + 1}</span>${v}</span>`).join('')}</p>
+      <div><h3>${t}</h3><p>${p}</p><div class="rule"><div class="lbl"><span>segue as regras</span><span>desvia</span></div><div class="track"><span class="dot" id="ruleDot" style="left:${s ? TEMA[s - 1][2] : 0}%"></span></div></div></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const d = $('#ruleDot'); if (d) d.style.left = pos + '%'; }));
+  }
+  $('#steps').addEventListener('click', e => { const b = e.target.closest('.step'); if (b) showStep(+b.dataset.s); });
+  showStep(0);
+
+  /* ---------------- estilo: palavras antigas e de conversa ---------------- */
+  const LEX = {
+    old: [['mote', 0, 'Mote: o tema dado para um poema, na poesia antiga.'], ['glosar', 0, 'Glosar: desenvolver um mote, verso a verso.'], ['soneto', 4, 'Soneto: a forma fixa de 14 versos de Camões.'], ['rima', 8, 'Rima: uma das regras clássicas que a poetisa recusa.'], ['tercetos', 17, 'Tercetos: as estrofes de três versos que fecham o soneto, e que aqui não existem.'], ['verso', 14, 'Verso: aqui é «a mentira», o fingimento da poesia.']],
+    now: [['Pois que seja', 6, 'Uma resposta de conversa, como quem encolhe os ombros.'], ['deixa ser', 9, 'Expressão do dia a dia: «não faz mal, deixa estar».'], ['dizia eu', 12, 'Como quem retoma o fio da conversa depois de uma interrupção.'], ['ou seja', 14, 'Típico de quem explica uma ideia a falar.'], ['não faz mal', 16, 'Uma expressão de todos os dias, para desdramatizar.'], ['paciência', 17, 'Como quem diz «azar», sem drama nenhum.']]
+  };
+  ['old', 'now'].forEach(k => {
+    $(k === 'old' ? '#lexOld' : '#lexNow').innerHTML = LEX[k].map(([w], i) => `<button class="wchip" data-k="${k}" data-i="${i}" aria-pressed="false">${w}</button>`).join('');
+  });
+  function showLex(k, i) {
+    const [w, v, e] = LEX[k][i];
+    $$('.wchip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k && +b.dataset.i === i ? 'true' : 'false'));
+    const out = $('#lexOut'); out.classList.toggle('old-w', k === 'old');
+    const idx = V[v].toLowerCase().indexOf(w.toLowerCase());
+    const vv = idx < 0 ? V[v] : V[v].slice(0, idx) + '<mark>' + V[v].slice(idx, idx + w.length) + '</mark>' + V[v].slice(idx + w.length);
+    out.innerHTML = `<p class="vv">«${vv}»</p><small>verso ${v + 1}</small><p>${e}</p>`;
+  }
+  $('.lex').addEventListener('click', e => { const b = e.target.closest('.wchip'); if (b) showLex(b.dataset.k, +b.dataset.i); });
+  showLex('old', 0);
+
+  /* ---------------- início: ouvir as gravações ---------------- */
+  $('#heroListen').addEventListener('click', () => {
+    const m = $('.mode[data-mode="leitura"]'); if (m) m.click();
+    const r = $('#recAll'); if (r) r.click();
+    $('#poema').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
 })();
 </script>
 </body>
