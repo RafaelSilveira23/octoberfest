@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Site interativo sobre o poema As Palavras, de Eugenio de Andrade.">
+<title>As Palavras, de Eugénio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body { margin: 0; } [hidden] { display: none !important; } img { max-width: 100%; }
+/* Layout: a página faz o percurso do poema, do dia para a noite — começa no orvalho da manhã, passa pelo crepúsculo e acaba de noite, junto às conchas. Um só visual, escolhido de propósito. */
+:root {
+  --dawn: #EDF0EA;      /* orvalho, manhã */
+  --paper: #F8F8F4;
+  --ink: #18202A;
+  --ink-soft: #4C5762;
+  --dew: #4F8370;       /* verde do orvalho e dos "verdes paraísos" */
+  --fire: #C4472B;      /* punhal, incêndio */
+  --gold: #B8862A;      /* cristal, luz */
+  --dusk: #262B40;
+  --night: #10131D;
+  --moon: #E6EAF2;
+  --moon-soft: #A3ACBF;
+  --line-day: rgba(24, 32, 42, 0.14);
+  --line-night: rgba(230, 234, 242, 0.16);
+  --c-comp: #B8862A; --c-met: #C4472B; --c-pers: #3F7F6A; --c-ant: #6A58B0; --c-int: #2D6A99;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--night); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 88px; scroll-margin-top: 56px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 20px; text-wrap: balance; }
+h2 i { font-weight: 400; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 0 0 8px; }
+.intro { max-width: 62ch; color: var(--ink-soft); margin: 0 0 40px; font-size: 18px; }
+.night { background: var(--night); color: var(--moon); }
+.night .kicker, .night .intro { color: var(--moon-soft); }
+.dusk { background: var(--dusk); color: var(--moon); }
+.dusk .kicker, .dusk .intro { color: var(--moon-soft); }
+
+/* barra */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(16, 19, 29, 0.9); color: var(--moon); backdrop-filter: blur(8px); }
+.bar .wrap { display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+.bar .wrap::-webkit-scrollbar { display: none; }
+.bar .brand { font-family: var(--display); font-style: italic; font-size: 18px; margin-right: 10px; white-space: nowrap; }
+.bar a { text-decoration: none; font-size: 13.5px; padding: 6px 11px; border-radius: 999px; white-space: nowrap; color: var(--moon-soft); }
+.bar a:hover { color: var(--moon); }
+.bar a.on { background: var(--moon); color: var(--night); }
+
+/* hero */
+.hero { position: relative; background: var(--dawn); padding-block: 0; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; padding-block: 96px 72px; pointer-events: none; }
+.hero .wrap > * { pointer-events: auto; }
+.hero .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dew); margin: 0 0 18px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 13vw, 168px); line-height: 0.92; letter-spacing: -0.03em; margin: 0; }
+.hero h1 em { font-style: italic; color: var(--dew); }
+.hero .by { font-family: var(--display); font-style: italic; font-size: clamp(22px, 3vw, 32px); margin: 14px 0 34px; color: var(--ink-soft); }
+.hero .why { max-width: 560px; background: rgba(248, 248, 244, 0.86); border: 1px solid var(--line-day); border-radius: 18px; padding: 20px 22px; }
+.hero .why b { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; margin-bottom: 6px; }
+.hero .why p { margin: 0; }
+.hero .hint { margin: 18px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+
+/* coisas */
+.things { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 26px; }
+.thing { background: var(--paper); border: 1px solid var(--line-day); border-radius: 16px; padding: 16px 8px 12px; display: grid; justify-items: center; gap: 6px; transition: transform 0.2s, border-color 0.2s, background 0.2s; }
+.thing svg { width: 44px; height: 44px; }
+.thing span { font-family: var(--display); font-size: 18px; }
+.thing:hover { transform: translateY(-3px); border-color: var(--ink); }
+.thing[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.thing-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start; background: var(--paper); border: 1px solid var(--line-day); border-radius: 22px; padding: 30px; }
+.thing-card > * { min-width: 0; }
+.thing-card blockquote { font-family: var(--display); font-style: italic; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; margin: 0 0 8px; }
+.thing-card .ref { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.scale { margin-top: 8px; }
+.scale .lbl { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.scale .track { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--fire), #D9C9A8 50%, var(--dew)); }
+.scale .dot { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); transform: translate(-50%, -50%); transition: left 0.5s cubic-bezier(.3, 1.4, .5, 1); }
+@media (max-width: 820px) { .things { grid-template-columns: repeat(3, 1fr); } .thing-card { grid-template-columns: 1fr; gap: 20px; padding: 22px; } }
+
+/* poema */
+#poema { background: var(--dawn); }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.mode { border: 1px solid var(--line-day); background: var(--paper); border-radius: 999px; padding: 8px 16px; font-size: 14.5px; }
+.mode[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.help { font-size: 14.5px; color: var(--ink-soft); min-height: 3em; margin: 0 0 18px; max-width: 70ch; }
+.poem-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.paper { background: var(--paper); border-radius: 24px; padding: 30px 26px; border: 1px solid var(--line-day); }
+.stanza { margin-bottom: 20px; }
+.stanza:last-child { margin-bottom: 0; }
+.st-label { display: none; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dew); margin: 0 0 6px 44px; }
+.show-st .stanza { border-left: 3px solid var(--dew); padding-left: 2px; }
+.show-st .st-label { display: block; }
+.vs { display: grid; grid-template-columns: 34px 1fr; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 3px 8px 3px 0; font-family: var(--display); font-size: clamp(20px, 2.3vw, 25px); line-height: 1.38; transition: background 0.15s; }
+.vs .n { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); text-align: right; padding-top: 0.62em; }
+.vs:hover { background: rgba(79, 131, 112, 0.08); }
+.vs.sel { background: rgba(184, 134, 42, 0.16); }
+.vs.reading { background: rgba(79, 131, 112, 0.22); }
+.rc { border-bottom: 3px solid; padding-bottom: 1px; }
+.rc.comp { border-color: var(--c-comp); } .rc.met { border-color: var(--c-met); } .rc.pers { border-color: var(--c-pers); } .rc.ant { border-color: var(--c-ant); } .rc.int { border-color: var(--c-int); }
+.nat { background: rgba(79, 131, 112, 0.2); border-radius: 6px; padding: 0 4px; }
+.p1 { color: var(--fire); font-family: var(--mono); font-size: 0.7em; padding-left: 6px; }
+.strong { font-weight: 700; color: var(--fire); }
+.soft { opacity: 0.62; font-size: 0.9em; }
+.rise { color: var(--c-int); font-family: var(--mono); font-size: 0.75em; padding-left: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; font-size: 13.5px; color: var(--ink-soft); }
+.legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.player { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.btn { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.player small { color: var(--ink-soft); }
+.note { position: sticky; top: 72px; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 28px; }
+.note .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9D4CB; }
+.note blockquote { font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1.2; margin: 10px 0 14px; }
+.note p { margin: 0 0 10px; color: #D5DAD6; }
+.note .nav2 { display: flex; gap: 8px; margin-top: 16px; }
+.note .nav2 button { background: none; border: 1px solid rgba(248, 248, 244, 0.3); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.note .nav2 button:hover { border-color: var(--paper); }
+@media (max-width: 860px) { .poem-grid { grid-template-columns: 1fr; } .note { position: static; } .paper { padding: 22px 14px; } }
+
+/* luz e noite */
+#luz { background: linear-gradient(var(--paper), var(--dusk)); }
+.ln-panel { position: relative; border-radius: 28px; overflow: hidden; height: 380px; transition: background 0.2s; }
+.ln-word { position: absolute; font-family: var(--display); font-style: italic; transition: opacity 0.25s; white-space: nowrap; }
+.ln-cap { position: absolute; left: 24px; right: 24px; bottom: 20px; font-size: 15.5px; max-width: 60ch; transition: color 0.2s; }
+.ln-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.ln-ctrl input { flex: 1; accent-color: var(--gold); }
+
+/* jogo */
+.game { display: grid; gap: 18px; }
+.pool { display: flex; flex-wrap: wrap; gap: 10px; min-height: 52px; }
+.chip { border: 1px solid var(--line-night); background: rgba(230, 234, 242, 0.06); border-radius: 999px; padding: 9px 18px; font-family: var(--display); font-size: 20px; }
+.chip:hover { border-color: var(--moon); }
+.chip[aria-pressed="true"] { background: var(--moon); color: var(--night); }
+.chip.ok { border-color: transparent; cursor: default; }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bin { text-align: left; border-radius: 20px; padding: 18px; min-height: 150px; border: 1px dashed var(--line-night); background: none; display: flex; flex-direction: column; gap: 10px; }
+.bin h3 { font-size: 22px; }
+.bin .sub { font-size: 14px; color: var(--moon-soft); margin: -6px 0 4px; }
+.bin.dark h3 { color: #F08A6E; }
+.bin.light h3 { color: #E8C878; }
+.bin .got { display: flex; flex-wrap: wrap; gap: 8px; }
+.bin .got .chip { font-size: 16px; padding: 6px 12px; }
+.bin.dark .got .chip { background: rgba(196, 71, 43, 0.3); }
+.bin.light .got .chip { background: rgba(184, 134, 42, 0.3); }
+.bin.target { border-style: solid; border-color: var(--moon); }
+.msg { min-height: 3.2em; color: var(--moon-soft); margin: 0; }
+.msg b { color: var(--moon); }
+.shake { animation: shake 0.35s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.game-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
+.dusk .btn { border-color: var(--moon); }
+.dusk .btn:hover, .night .btn:hover { background: var(--moon); color: var(--night); }
+@media (max-width: 640px) { .bins { grid-template-columns: 1fr; } }
+
+/* forma */
+.form-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.lens { display: grid; gap: 4px; }
+.len { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; background: none; border: 0; padding: 0; text-align: left; }
+.len .n { font-family: var(--mono); font-size: 11px; color: var(--moon-soft); text-align: right; }
+.len .b { height: 16px; border-radius: 0 8px 8px 0; background: var(--moon-soft); transition: width 0.7s cubic-bezier(.2, .8, .2, 1), background 0.2s; position: relative; }
+.len .b em { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font-family: var(--display); font-size: 15px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; color: var(--moon); }
+.len:hover .b, .len:focus-visible .b { background: var(--moon); }
+.len:hover .b em, .len:focus-visible .b em { opacity: 1; }
+.len.rh .b { background: var(--gold); }
+.gap { height: 14px; }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--line-night); }
+.fact { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line-night); }
+.fact dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moon-soft); padding-top: 4px; }
+.fact dd { margin: 0; }
+.fact dd b { font-family: var(--display); font-size: 26px; font-weight: 500; display: block; line-height: 1.1; margin-bottom: 2px; }
+@media (max-width: 860px) { .form-grid { grid-template-columns: 1fr; } .len .b em { display: none; } }
+
+/* linhas */
+.lines { border-top: 1px solid var(--line-night); }
+.line { border-bottom: 1px solid var(--line-night); }
+.line > button { width: 100%; display: flex; align-items: baseline; gap: 18px; background: none; border: 0; text-align: left; padding: 22px 0; }
+.line > button .k { font-family: var(--mono); font-size: 12px; color: var(--moon-soft); min-width: 2ch; }
+.line > button h3 { flex: 1; font-size: clamp(24px, 3vw, 34px); font-weight: 500; margin: 0; }
+.line > button .pm { font-family: var(--mono); font-size: 20px; color: var(--moon-soft); transition: transform 0.25s; }
+.line[data-open="true"] > button .pm { transform: rotate(45deg); color: var(--moon); }
+.line .body { padding: 0 0 26px 38px; max-width: 72ch; color: #CFD5E2; }
+.line .body p { margin: 0 0 12px; }
+.vchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vchip { background: none; border: 1px solid var(--line-night); border-radius: 999px; padding: 5px 12px; font-family: var(--display); font-style: italic; font-size: 16px; color: var(--moon); }
+.vchip:hover { border-color: var(--moon); }
+.vchip small { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--moon-soft); margin-left: 6px; }
+
+/* poeta */
+.poet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: start; }
+.poet .bio p { margin: 0 0 14px; color: #CFD5E2; }
+.poet .bio .name { font-family: var(--display); font-size: 22px; font-style: italic; color: var(--moon); }
+.tl { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line-night); }
+.tl li { position: relative; padding: 0 0 22px 26px; }
+.tl li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--moon-soft); }
+.tl li.big::before { background: var(--gold); width: 13px; height: 13px; left: -7px; top: 7px; }
+.tl .y { font-family: var(--mono); font-size: 13px; color: var(--moon-soft); }
+.tl .t { font-size: 16.5px; }
+.tl .t i { font-family: var(--display); font-size: 1.08em; }
+@media (max-width: 860px) { .poet { grid-template-columns: 1fr; gap: 28px; } }
+
+/* concha */
+#concha { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 120%, #1D2338 0%, var(--night) 60%); }
+#concha .stars { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 72% 12%, #fff9, transparent), radial-gradient(1.5px 1.5px at 40% 30%, #fff7, transparent), radial-gradient(1px 1px at 88% 40%, #fff8, transparent), radial-gradient(1px 1px at 22% 62%, #fff6, transparent), radial-gradient(1.5px 1.5px at 58% 8%, #fffa, transparent), radial-gradient(1px 1px at 94% 74%, #fff6, transparent), radial-gradient(1px 1px at 6% 86%, #fff7, transparent); pointer-events: none; }
+#concha .wrap { position: relative; }
+.shell-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.ask { font-family: var(--display); font-style: italic; font-size: clamp(40px, 6vw, 76px); line-height: 1; margin: 0 0 22px; }
+.give { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.give input { flex: 1; min-width: 0; background: rgba(230, 234, 242, 0.08); border: 1px solid var(--line-night); border-radius: 999px; padding: 11px 18px; color: var(--moon); font: inherit; }
+.give input::placeholder { color: var(--moon-soft); }
+.give .btn { border-color: var(--moon); color: var(--moon); }
+.shell { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; }
+.shell .w { font-family: var(--display); font-style: italic; font-size: 19px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line-night); animation: in 0.6s ease-out; }
+.shell .w.ex { color: var(--moon-soft); border-style: dashed; }
+@keyframes in { from { transform: translateY(10px) scale(0.9); opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .shell .w { animation: none; } }
+.small { font-size: 13.5px; color: var(--moon-soft); }
+.opinion p { color: #CFD5E2; margin: 0 0 14px; }
+.opinion h3 { color: var(--moon); }
+@media (max-width: 860px) { .shell-grid { grid-template-columns: 1fr; gap: 36px; } }
+footer { background: var(--night); color: var(--moon-soft); font-size: 13px; padding-block: 26px; border-top: 1px solid var(--line-night); }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Secções">
+  <div class="wrap">
+    <span class="brand">As Palavras</span>
+    <a href="#inicio">Início</a><a href="#coisas">Seis imagens</a><a href="#poema">O poema</a><a href="#luz">Luz e noite</a><a href="#jogo">Jogo</a><a href="#forma">A forma</a><a href="#linhas">Linhas temáticas</a><a href="#poeta">O poeta</a><a href="#concha">Quem as escuta?</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Português · Módulo 8 · Poetas Contemporâneos</p>
+    <h1>As <em>Palavras</em></h1>
+    <p class="by">Eugénio de Andrade</p>
+    <div class="why">
+      <b>Porque escolhemos este poema</b>
+      <p>Num poema de vinte versos curtos, Eugénio de Andrade mostra que as palavras podem ser cristal ou punhal, orvalho ou incêndio. Ficámos com a ideia de que a mesma palavra tanto pode magoar como acalmar, e de que isso depende de quem a diz e de quem a ouve.</p>
+    </div>
+    <p class="hint">Passa o rato ou o dedo pelas palavras que flutuam lá atrás.</p>
+  </div>
+</section>
+
+<section id="coisas">
+  <div class="wrap">
+    <p class="kicker">Ponto 4 a) · Tema</p>
+    <h2>Seis coisas que as palavras <i>são</i></h2>
+    <p class="intro">O poema nunca diz o que é uma palavra de forma direta. Em vez disso, compara-a a coisas da natureza e do dia a dia. Escolhe uma imagem e vê de que lado fica: do lado que fere ou do lado que acalma.</p>
+    <div class="things" id="things" role="group" aria-label="Imagens do poema"></div>
+    <div class="thing-card" id="thingCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="poema">
+  <div class="wrap">
+    <p class="kicker">Pontos 1, 4 e 5 · O poema e a análise</p>
+    <h2>Lê o poema <i>de várias maneiras</i></h2>
+    <div class="modes" role="group" aria-label="Maneira de ler">
+      <button class="mode" data-mode="ler" aria-pressed="true">Ler</button>
+      <button class="mode" data-mode="recursos" aria-pressed="false">Recursos expressivos</button>
+      <button class="mode" data-mode="natureza" aria-pressed="false">Natureza</button>
+      <button class="mode" data-mode="estrofes" aria-pressed="false">Estrofes</button>
+      <button class="mode" data-mode="leitura" aria-pressed="false">Leitura expressiva</button>
+    </div>
+    <p class="help" id="help"></p>
+    <div class="poem-grid">
+      <div class="paper" id="paper">
+        <div id="poemBody"></div>
+        <div id="extra"></div>
+      </div>
+      <aside class="note" id="note" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="luz">
+  <div class="wrap">
+    <p class="kicker">Ponto 4 c) · Antítese</p>
+    <h2>«Tecidas são de luz / e são a <i>noite</i>»</h2>
+    <p class="intro">As palavras têm sempre dois lados. Arrasta o controlo da luz para a noite e vê que palavras do poema aparecem de cada lado.</p>
+    <div class="ln-panel" id="lnPanel"><p class="ln-cap" id="lnCap"></p></div>
+    <label class="ln-ctrl" for="ln"><span>Luz</span><input type="range" id="ln" min="0" max="100" value="0"><span>Noite</span></label>
+  </div>
+</section>
+
+<section id="jogo" class="dusk">
+  <div class="wrap">
+    <p class="kicker">Desafio para a turma</p>
+    <h2>Ferem ou <i>acalmam</i>?</h2>
+    <p class="intro">Toca numa palavra do poema e depois no lado onde achas que ela fica. Se errares, explicamos porquê.</p>
+    <div class="game">
+      <div class="pool" id="pool"></div>
+      <div class="bins">
+        <button class="bin dark" data-bin="escuro" id="binDark"><h3>O lado que fere</h3><p class="sub">dor, força, escuridão</p><div class="got"></div></button>
+        <button class="bin light" data-bin="claro" id="binLight"><h3>O lado que acalma</h3><p class="sub">pureza, leveza, esperança</p><div class="got"></div></button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite">Começa por escolher uma palavra.</p>
+      <div class="game-foot"><span id="score">0 de 10 certas</span><button class="btn" id="reset">Recomeçar</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="forma" class="dusk">
+  <div class="wrap">
+    <p class="kicker">Ponto 4 e) · Estrutura externa</p>
+    <h2>Versos <i>livres</i>, de todos os tamanhos</h2>
+    <p class="intro">Cada barra é um verso, do mais curto ao mais comprido, medido pelo número de letras. Passa por cima de uma barra para ler o verso. As barras douradas são a única rima: cristal / punhal.</p>
+    <div class="form-grid">
+      <div class="lens" id="lens"></div>
+      <dl class="facts">
+        <div class="fact"><dt>Estrofes</dt><dd><b>4</b>duas sextilhas (1.ª e 3.ª) e duas quadras (2.ª e 4.ª), alternadas.</dd></div>
+        <div class="fact"><dt>Versos</dt><dd><b>20</b>de tamanhos muito diferentes: «leves.» (v. 12) tem uma palavra só.</dd></div>
+        <div class="fact"><dt>Métrica</dt><dd><b>Livre</b>sem número fixo de sílabas, o que dá ao poema um ritmo solto, como água.</dd></div>
+        <div class="fact"><dt>Rima</dt><dd><b>Quase nenhuma</b>os versos são soltos; só «cristal» (v. 1) e «punhal» (v. 3) rimam.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="linhas" class="night">
+  <div class="wrap">
+    <p class="kicker">Ponto 4 b) · Grandes linhas temáticas</p>
+    <h2>O poema e as <i>linhas temáticas</i></h2>
+    <p class="intro">Abre cada linha. Os versos em baixo levam-te ao sítio certo do poema.</p>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+
+<section id="poeta" class="night">
+  <div class="wrap">
+    <p class="kicker">Ponto 3 · Nota biobibliográfica</p>
+    <h2>Eugénio de <i>Andrade</i></h2>
+    <div class="poet">
+      <div class="bio">
+        <p class="name">José Fontinhas (1923–2005)</p>
+        <p>Eugénio de Andrade é o nome literário de José Fontinhas. Nasceu perto do Fundão, em 1923, e a partir de 1950 viveu no Porto, onde trabalhou como funcionário público e onde morreu, em 2005.</p>
+        <p>É um dos poetas portugueses mais importantes do século XX. A sua poesia é simples e clara, cheia de natureza, corpo, luz e água, e muito atenta ao som de cada palavra. Também escreveu prosa e histórias para crianças, e traduziu autores como Federico García Lorca e Safo.</p>
+      </div>
+      <ol class="tl">
+        <li><span class="y">1923</span><div class="t">Nasce perto do Fundão, na Beira Baixa.</div></li>
+        <li class="big"><span class="y">1948</span><div class="t">Torna-se conhecido com <i>As Mãos e os Frutos</i>.</div></li>
+        <li><span class="y">1950</span><div class="t">Vai viver para o Porto.</div></li>
+        <li><span class="y">1964</span><div class="t">Publica <i>Ostinato Rigore</i>.</div></li>
+        <li><span class="y">1980</span><div class="t">Publica <i>Matéria Solar</i>.</div></li>
+        <li class="big"><span class="y">2001</span><div class="t">Recebe o Prémio Camões, o maior prémio da língua portuguesa, e publica <i>Os Sulcos da Sede</i>.</div></li>
+        <li><span class="y">2005</span><div class="t">Morre no Porto.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="concha">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Ponto 6 · A nossa opinião</p>
+    <div class="shell-grid">
+      <div>
+        <p class="ask">Quem as escuta?</p>
+        <p class="small" style="margin:0 0 16px">O poema acaba com esta pergunta. Deixa aqui uma palavra que te importa: ela fica guardada nesta concha, só no teu navegador.</p>
+        <form class="give" id="give">
+          <input id="palavra" maxlength="24" placeholder="Escreve uma palavra" autocomplete="off" aria-label="Uma palavra">
+          <button class="btn" type="submit">Guardar na concha</button>
+        </form>
+        <div class="shell" id="shell" aria-live="polite"></div>
+      </div>
+      <div class="opinion">
+        <h3>O que pensamos</h3>
+        <p>Achamos este poema muito atual. Hoje escrevemos depressa, nas mensagens e nas redes sociais, e muitas vezes esquecemo-nos de que uma palavra pode ser um punhal para quem a lê. O poema lembra-nos que as palavras têm peso e memória.</p>
+        <h3>Para que serve a poesia</h3>
+        <p>Os poetas escolhem cada palavra com cuidado, ao contrário do que fazemos no dia a dia. Por isso a poesia ensina-nos a falar com mais atenção, a ouvir os outros e a sentir melhor o mundo. É um espaço de calma e de liberdade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Poema: «As Palavras», de Eugénio de Andrade · Português, Módulo 8 · Usa as setas ← → do teclado para mudar de secção.</div></footer>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  const V = ['São como um cristal,', 'as palavras.', 'Algumas, um punhal,', 'um incêndio.', 'Outras,', 'orvalho apenas.',
+    'Secretas vêm, cheias de memória.', 'Inseguras navegam:', 'barcos ou beijos,', 'as águas estremecem.',
+    'Desamparadas, inocentes,', 'leves.', 'Tecidas são de luz', 'e são a noite.', 'E mesmo pálidas', 'verdes paraísos lembram ainda.',
+    'Quem as escuta? Quem', 'as recolhe, assim,', 'cruéis, desfeitas,', 'nas suas conchas puras?'];
+  const ST = [[0, 6, '1.ª estrofe · sextilha', 'As duas faces das palavras: pureza, dor e suavidade.'],
+    [6, 10, '2.ª estrofe · quadra', 'De onde vêm e para onde vão: memória e viagem.'],
+    [10, 16, '3.ª estrofe · sextilha', 'Frágeis e contraditórias: luz e noite, mas ainda esperança.'],
+    [16, 20, '4.ª estrofe · quadra', 'A pergunta final: quem as sabe ouvir?']];
+
+  /* ---------- hero: palavras a flutuar ---------- */
+  const cv = $('#sky'), cx = cv.getContext('2d');
+  const WORDS = ['cristal', 'punhal', 'incêndio', 'orvalho', 'memória', 'barcos', 'beijos', 'águas', 'luz', 'noite', 'leves', 'inocentes', 'conchas', 'paraísos', 'cruéis', 'secretas', 'pálidas', 'puras'];
+  let parts = [], W = 0, H = 0, mouse = { x: -999, y: -999 };
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    parts = WORDS.map((w, i) => ({ w, x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.25, vy: -0.08 - Math.random() * 0.18,
+      s: 15 + Math.random() * 22, a: 0.18 + Math.random() * 0.3, dark: i % 3 === 1 }));
+    if (reduce) draw();
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (!reduce) {
+        if (d2 < 140 * 140) { const f = (1 - Math.sqrt(d2) / 140) * 1.6; p.x += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -30) { p.y = H + 20; p.x = Math.random() * W; }
+        if (p.x < -80) p.x = W + 40; if (p.x > W + 80) p.x = -40;
+      }
+      const near = d2 < 140 * 140;
+      cx.font = `italic ${p.s}px "Bodoni Moda", Georgia, serif`;
+      cx.fillStyle = p.dark ? `rgba(196,71,43,${near ? 0.85 : p.a})` : `rgba(79,131,112,${near ? 0.9 : p.a})`;
+      cx.fillText(p.w, p.x, p.y);
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  const hero = $('#inicio');
+  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (reduce) draw(); });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  window.addEventListener('resize', size);
+  size(); if (!reduce) draw();
+  if (document.fonts) document.fonts.ready.then(() => { if (reduce) draw(); });
+
+  /* ---------- seis imagens ---------- */
+  const ICON = {
+    cristal: '<path d="M22 4 34 16 22 40 10 16Z M10 16h24 M22 4 18 16 22 40 26 16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+    punhal: '<path d="M22 3 26 26H18Z M13 27h18 M22 27v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+    incendio: '<path d="M22 40c-8 0-12-6-11-12 1-5 5-8 6-14 4 3 5 7 5 10 2-2 3-5 3-8 5 4 9 9 8 15-1 6-5 9-11 9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    orvalho: '<path d="M22 6c5 8 10 14 10 21a10 10 0 0 1-20 0c0-7 5-13 10-21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M17 28a5 5 0 0 0 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    barcos: '<path d="M6 28h32l-5 8H11Z M22 6v20 M22 8l11 16H22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 40c4-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+    conchas: '<path d="M22 38 6 18c3-8 9-12 16-12s13 4 16 12Z M22 38 14 10 M22 38V7 M22 38l8-28 M22 38 9 14 M22 38l13-24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'
+  };
+  const THINGS = [
+    { k: 'cristal', name: 'Cristal', q: 'São como um cristal, / as palavras.', v: 'vv. 1-2', pos: 72,
+      p: 'É a primeira imagem e a única comparação direta («como»). O cristal é transparente, brilhante e precioso, mas também se parte com facilidade. As palavras são claras e bonitas, mas frágeis.' },
+    { k: 'punhal', name: 'Punhal', q: 'Algumas, um punhal,', v: 'v. 3', pos: 4,
+      p: 'Uma metáfora violenta: há palavras que cortam e ferem como uma arma. É o lado mais duro das palavras, o de um insulto ou de uma frase dita com raiva.' },
+    { k: 'incendio', name: 'Incêndio', q: 'um incêndio.', v: 'v. 4', pos: 16,
+      p: 'O fogo pode destruir, mas também aquecer. As palavras-incêndio são as que espalham dor depressa, ou então as de uma paixão muito forte. Este verso tem só duas palavras, como uma chama rápida.' },
+    { k: 'orvalho', name: 'Orvalho', q: 'Outras, / orvalho apenas.', v: 'vv. 5-6', pos: 92,
+      p: 'O contrário do incêndio: gotas leves da manhã, que refrescam e desaparecem. A palavra «apenas» mostra que estas palavras são discretas e suaves, quase não se dá por elas.' },
+    { k: 'barcos', name: 'Barcos', q: 'barcos ou beijos, / as águas estremecem.', v: 'vv. 9-10', pos: 64,
+      p: 'As palavras viajam de uma pessoa para outra, como barcos, e podem ser carinho, como beijos. As «águas» que estremecem são as emoções de quem as recebe. Repara também no som repetido do «b».' },
+    { k: 'conchas', name: 'Conchas', q: 'nas suas conchas puras?', v: 'v. 20', pos: 86,
+      p: 'A última imagem do poema. Uma concha guarda o som do mar, e assim também guardamos as palavras que alguém nos diz. Só quem as recolhe com cuidado, «puras», as consegue ouvir.' }
+  ];
+  const things = $('#things');
+  things.innerHTML = THINGS.map((t, i) => `<button class="thing" data-i="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 44 44" aria-hidden="true">${ICON[t.k]}</svg><span>${t.name}</span></button>`).join('');
+  function showThing(i) {
+    const t = THINGS[i];
+    $$('.thing').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i ? 'true' : 'false'));
+    $('#thingCard').innerHTML = `<div><blockquote>«${t.q}»</blockquote><span class="ref">${t.v}</span>
+      <div class="scale"><div class="lbl" style="margin-top:26px"><span>fere</span><span>acalma</span></div><div class="track"><span class="dot" id="dot" style="left:50%"></span></div></div></div><p style="margin:0">${t.p}</p>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const d = $('#dot'); if (d) d.style.left = t.pos + '%'; }));
+  }
+  things.addEventListener('click', e => { const b = e.target.closest('.thing'); if (b) showThing(+b.dataset.i); });
+  showThing(0);
+
+  /* ---------- poema ---------- */
+  const NOTES = [
+    ['Comparação', 'O poema começa a meio da ideia: só no verso seguinte sabemos de que fala. O «como» liga as palavras ao cristal, transparente e precioso, mas fácil de partir.'],
+    ['O assunto', '«as palavras.» fica sozinho num verso. Assim, o tema do poema ganha destaque e fica a ecoar antes de vir a lista de imagens.'],
+    ['Metáfora', '«Algumas» palavras são um punhal: cortam e magoam. O poema já não diz «como»; afirma que são mesmo isso.'],
+    ['Metáfora', 'O incêndio junta destruição e paixão. É um dos versos mais curtos, como uma chama que se acende de repente.'],
+    ['Contraste', '«Outras,» sozinho num verso, funciona como uma pausa e anuncia a mudança para o lado suave.'],
+    ['Metáfora', 'O orvalho é leve e passageiro. «apenas» diminui-o ainda mais: há palavras tão delicadas que quase não se notam.'],
+    ['Personificação', 'As palavras «vêm» em segredo e trazem memória, como se fossem pessoas com passado. A ordem invertida («Secretas vêm») põe o segredo em primeiro lugar.'],
+    ['Personificação', 'As palavras sentem insegurança e «navegam». Ninguém sabe bem como vão chegar a quem as ouve.'],
+    ['Metáfora', 'Barcos (viagem) e beijos (afeto). O som repetido do «b» (aliteração) dá musicalidade e liga as duas imagens.'],
+    ['Efeito', 'As águas que estremecem são as emoções de quem recebe as palavras. Uma palavra mexe connosco, como uma pedra na água.'],
+    ['Personificação', 'Duas qualidades humanas: sem proteção e sem culpa. As palavras parecem crianças, frágeis no mundo.'],
+    ['Verso de uma palavra', '«leves.» é o verso mais curto do poema. A forma imita o sentido: é tão leve que só tem uma palavra.'],
+    ['Metáfora', 'As palavras são um tecido feito de luz. Outra vez a ordem invertida («Tecidas são»), que torna o verso mais musical.'],
+    ['Antítese', 'Logo a seguir à luz vem a noite. As palavras são as duas coisas ao mesmo tempo: claridade e mistério.'],
+    ['Fragilidade', '«pálidas» são palavras gastas, sem cor, de tanto serem usadas. Mesmo assim, o verso seguinte vai dar-lhes força.'],
+    ['Esperança', 'Os «verdes paraísos» lembram a infância, a natureza e a felicidade. Mesmo cansadas, as palavras guardam essa memória.'],
+    ['Interrogação', 'Começam as perguntas finais. O segundo «Quem» fica no fim do verso e obriga a continuar a leitura no verso seguinte (transporte).'],
+    ['Interrogação', '«recolher» as palavras é como apanhar conchas na praia: é preciso atenção e cuidado.'],
+    ['Antítese', 'O lado duro volta a aparecer: «cruéis» opõe-se a «inocentes» (v. 11). Quem ouve tem de aceitar as palavras inteiras, boas e más.'],
+    ['Metáfora final', 'A concha guarda o som do mar. O poema acaba sem resposta: deixa a pergunta para nós, leitores.']
+  ];
+  const RC = { 0: [['como um cristal', 'comp']], 2: [['um punhal', 'met']], 3: [['um incêndio', 'met']], 5: [['orvalho', 'met']],
+    6: [['Secretas vêm, cheias de memória', 'pers']], 7: [['Inseguras navegam', 'pers']], 8: [['barcos ou beijos', 'met']],
+    10: [['Desamparadas, inocentes', 'pers']], 12: [['Tecidas são de luz', 'met']], 13: [['e são a noite', 'ant']],
+    16: [['Quem as escuta? Quem', 'int']], 18: [['cruéis', 'ant']], 19: [['conchas puras', 'met'], ['?', 'int']] };
+  const RC_NAME = { comp: 'Comparação', met: 'Metáfora', pers: 'Personificação', ant: 'Antítese', int: 'Interrogação retórica' };
+  const NAT = ['cristal', 'incêndio', 'orvalho', 'águas', 'luz', 'noite', 'verdes paraísos', 'conchas'];
+  const HELP = {
+    ler: 'Clica num verso para ver a explicação ao lado. Os botões «anterior» e «seguinte» levam-te verso a verso.',
+    recursos: 'Cada cor é um recurso expressivo. Clica num verso sublinhado para ver o que o recurso faz.',
+    natureza: 'O poeta usa elementos da natureza para dar imagem às palavras: água, luz, fogo, cristal e conchas.',
+    estrofes: 'Quatro estrofes: sextilha, quadra, sextilha, quadra. Cada uma dá um passo diferente na ideia.',
+    leitura: 'Guia para ler em voz alta: / = pausa curta, // = pausa longa, vermelho = dizer com força, texto claro = dizer devagar e baixo, ↗ = subir a voz.'
+  };
+  let mode = 'ler', sel = 0;
+  const wrapSub = (h, s, open) => { const i = h.indexOf(s); return i < 0 ? h : h.slice(0, i) + open + s + '</span>' + h.slice(i + s.length); };
+  function vHTML(i) {
+    let h = V[i];
+    if (mode === 'recursos' && RC[i]) RC[i].forEach(([s, c]) => { h = wrapSub(h, s, `<span class="rc ${c}">`); });
+    if (mode === 'natureza') NAT.forEach(w => { h = wrapSub(h, w, '<span class="nat">'); });
+    if (mode === 'leitura') {
+      if (i === 2) h = wrapSub(h, 'punhal', '<span class="strong">');
+      if (i === 3) h = wrapSub(h, 'incêndio', '<span class="strong">');
+      if (i === 5 || i === 11 || i === 15) h = `<span class="soft">${h}</span>`;
+      if (i === 18) h = wrapSub(h, 'cruéis', '<span class="strong">');
+      const end = ST.some(s => s[1] - 1 === i);
+      h += (i === 16 || i === 19) ? '<span class="rise">↗</span>' : '';
+      h += `<span class="p1">${end ? '//' : '/'}</span>`;
+    }
+    return h;
+  }
+  function renderPoem() {
+    $('#paper').classList.toggle('show-st', mode === 'estrofes');
+    $('#poemBody').innerHTML = ST.map(([a, b, lab]) => `<div class="stanza"><p class="st-label">${lab} · vv. ${a + 1}-${b}</p>` +
+      V.slice(a, b).map((_, k) => { const i = a + k; return `<button class="vs${i === sel ? ' sel' : ''}" data-i="${i}" aria-label="Verso ${i + 1}"><span class="n">${i + 1}</span><span>${vHTML(i)}</span></button>`; }).join('') + '</div>').join('');
+    const ex = $('#extra');
+    if (mode === 'recursos') ex.innerHTML = '<div class="legend">' + Object.entries(RC_NAME).map(([k, n]) => `<span><i style="background:var(--c-${k})"></i>${n}</span>`).join('') + '</div>';
+    else if (mode === 'leitura') {
+      ex.innerHTML = '<div class="player"><button class="btn" id="play">▶ Ouvir com a voz do computador</button><button class="btn" id="stop" hidden>■ Parar</button><small id="vinfo">Na apresentação, o melhor é lerem vocês.</small></div>';
+      $('#play').addEventListener('click', play); $('#stop').addEventListener('click', stop);
+    } else ex.innerHTML = '';
+  }
+  function renderNote() {
+    const [tag, txt] = NOTES[sel];
+    let extra = '';
+    if (mode === 'recursos') extra = RC[sel] ? `<p><b>${RC[sel].map(r => RC_NAME[r[1]]).join(' · ')}</b></p>` : '<p>Este verso não tem um recurso marcado; experimenta um verso sublinhado.</p>';
+    if (mode === 'estrofes') { const s = ST.find(s => sel >= s[0] && sel < s[1]); extra = `<p><b>${s[2]}.</b> ${s[3]}</p>`; }
+    $('#note').innerHTML = `<span class="tag">Verso ${sel + 1} · ${tag}</span><blockquote>«${V[sel]}»</blockquote><p>${txt}</p>${extra}<div class="nav2"><button id="prev">← anterior</button><button id="next">seguinte →</button></div>`;
+    $('#prev').addEventListener('click', () => pick(Math.max(0, sel - 1)));
+    $('#next').addEventListener('click', () => pick(Math.min(19, sel + 1)));
+  }
+  function pick(i) { sel = i; renderPoem(); renderNote(); }
+  $('#poemBody').addEventListener('click', e => { const b = e.target.closest('.vs'); if (b) pick(+b.dataset.i); });
+  $$('.mode').forEach(b => b.addEventListener('click', () => {
+    stop(); mode = b.dataset.mode;
+    $$('.mode').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $('#help').textContent = HELP[mode]; renderPoem(); renderNote();
+  }));
+  $('#help').textContent = HELP.ler; renderPoem(); renderNote();
+
+  let speaking = false;
+  function play() {
+    if (!('speechSynthesis' in window)) { $('#vinfo').textContent = 'Este navegador não lê em voz alta. Leiam vocês!'; return; }
+    stop(); speaking = true; $('#play').hidden = true; $('#stop').hidden = false;
+    const vs = speechSynthesis.getVoices(), v = vs.find(x => /pt[-_]PT/i.test(x.lang)) || vs.find(x => /^pt/i.test(x.lang));
+    V.forEach((t, i) => {
+      const u = new SpeechSynthesisUtterance(t); if (v) u.voice = v; u.lang = v ? v.lang : 'pt-PT'; u.rate = 0.8;
+      u.onstart = () => $$('.vs').forEach(b => b.classList.toggle('reading', +b.dataset.i === i));
+      if (i === 19) u.onend = stop;
+      speechSynthesis.speak(u);
+    });
+  }
+  function stop() {
+    if (speaking && 'speechSynthesis' in window) speechSynthesis.cancel();
+    speaking = false; $$('.vs').forEach(b => b.classList.remove('reading'));
+    const p = $('#play'), s = $('#stop'); if (p) p.hidden = false; if (s) s.hidden = true;
+  }
+
+  /* ---------- luz e noite ---------- */
+  const LUZ = [['cristal', 8, 14, 44], ['orvalho', 60, 10, 36], ['luz', 34, 34, 64], ['inocentes', 70, 44, 30], ['verdes paraísos', 6, 52, 34], ['puras', 50, 62, 40]];
+  const NOITE = [['punhal', 12, 12, 46], ['incêndio', 58, 18, 40], ['noite', 30, 36, 70], ['cruéis', 72, 46, 34], ['desfeitas', 8, 56, 32], ['pálidas', 52, 62, 36]];
+  const panel = $('#lnPanel');
+  [...LUZ.map(w => [...w, 'l']), ...NOITE.map(w => [...w, 'n'])].forEach(([w, x, y, s, k]) => {
+    const el = document.createElement('span'); el.className = 'ln-word ' + k; el.textContent = w;
+    el.style.left = x + '%'; el.style.top = y + '%'; el.style.fontSize = `clamp(${Math.round(s * 0.55)}px, ${s / 12}vw, ${s}px)`;
+    panel.appendChild(el);
+  });
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  function setLN() {
+    const t = $('#ln').value / 100;
+    const bg = mix([247, 238, 214], [18, 22, 40], t);
+    panel.style.background = `radial-gradient(circle at ${20 + t * 60}% 30%, rgba(${t > 0.5 ? '230,234,242' : '255,250,230'},${0.55 - Math.abs(t - 0.5) * 0.5}) 0, transparent 45%), rgb(${bg})`;
+    $$('.ln-word.l', panel).forEach(e => { e.style.opacity = (1 - t).toFixed(2); e.style.color = '#7A5A14'; });
+    $$('.ln-word.n', panel).forEach(e => { e.style.opacity = t.toFixed(2); e.style.color = '#E6EAF2'; });
+    const cap = $('#lnCap');
+    cap.style.color = t > 0.5 ? '#E6EAF2' : '#18202A';
+    cap.textContent = t < 0.35 ? 'Do lado da luz ficam as palavras puras e leves: cristal, orvalho, inocentes, verdes paraísos.'
+      : t > 0.65 ? 'Do lado da noite ficam as palavras que ferem ou que se gastaram: punhal, incêndio, cruéis, desfeitas, pálidas.'
+      : 'A meio, as duas coisas ao mesmo tempo. É isto a antítese: «Tecidas são de luz / e são a noite» (vv. 13-14).';
+  }
+  $('#ln').addEventListener('input', setLN); setLN();
+
+  /* ---------- jogo ---------- */
+  const GAME = [['punhal', 'escuro', 'O punhal (v. 3) é uma arma: as palavras que cortam e ferem.'], ['incêndio', 'escuro', 'O incêndio (v. 4) destrói: palavras que espalham dor.'],
+    ['cruéis', 'escuro', '«cruéis» (v. 19) é o lado duro das palavras.'], ['desfeitas', 'escuro', '«desfeitas» (v. 19) são palavras partidas, estragadas.'],
+    ['noite', 'escuro', 'A noite (v. 14) é o lado escuro e misterioso, oposto à luz.'], ['orvalho', 'claro', 'O orvalho (v. 6) é leve e refresca.'],
+    ['cristal', 'claro', 'O cristal (v. 1) é puro e transparente.'], ['luz', 'claro', 'A luz (v. 13) é clareza, o contrário da noite.'],
+    ['beijos', 'claro', 'Os beijos (v. 9) são carinho.'], ['verdes paraísos', 'claro', 'Os verdes paraísos (v. 16) são esperança e felicidade.']];
+  let picked = null, right = 0, done = new Set();
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function newGame() {
+    picked = null; right = 0; done = new Set();
+    $('#pool').innerHTML = shuffle(GAME).map(([w]) => `<button class="chip" data-w="${w}" aria-pressed="false">${w}</button>`).join('');
+    $$('.bin .got').forEach(g => { g.innerHTML = ''; });
+    $('#msg').textContent = 'Começa por escolher uma palavra.'; $('#score').textContent = '0 de 10 certas';
+    $$('.bin').forEach(b => b.classList.remove('target'));
+  }
+  $('#pool').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    picked = picked === c.dataset.w ? null : c.dataset.w;
+    $$('#pool .chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.w === picked ? 'true' : 'false'));
+    $$('.bin').forEach(b => b.classList.toggle('target', !!picked));
+    if (picked) $('#msg').innerHTML = `Agora toca no lado onde fica <b>${picked}</b>.`;
+  });
+  $$('.bin').forEach(bin => bin.addEventListener('click', () => {
+    if (!picked) { $('#msg').textContent = 'Primeiro escolhe uma palavra lá em cima.'; return; }
+    const g = GAME.find(x => x[0] === picked);
+    const chip = $(`#pool .chip[data-w="${picked}"]`);
+    if (g[1] === bin.dataset.bin) {
+      if (!done.has(picked)) right++;
+      done.add(picked); chip.remove();
+      const s = document.createElement('span'); s.className = 'chip ok'; s.textContent = picked; $('.got', bin).appendChild(s);
+      $('#msg').innerHTML = `<b>Certo!</b> ${g[2]}`;
+    } else {
+      done.add(picked);
+      bin.classList.remove('shake'); void bin.offsetWidth; bin.classList.add('shake');
+      $('#msg').innerHTML = `<b>Quase.</b> ${g[2]} Tenta o outro lado.`;
+    }
+    picked = null;
+    $$('#pool .chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    $$('.bin').forEach(b => b.classList.remove('target'));
+    $('#score').textContent = `${right} de 10 certas à primeira`;
+    if (!$('#pool .chip')) $('#msg').innerHTML = `<b>Acabou!</b> Acertaste ${right} de 10 à primeira. Afinal, como diz o poema, as palavras são as duas coisas.`;
+  }));
+  $('#reset').addEventListener('click', newGame); newGame();
+
+  /* ---------- forma ---------- */
+  const maxL = Math.max(...V.map(v => v.length));
+  const lens = $('#lens');
+  ST.forEach(([a, b], si) => {
+    V.slice(a, b).forEach((v, k) => {
+      const i = a + k, b2 = document.createElement('button');
+      b2.className = 'len' + (i === 0 || i === 2 ? ' rh' : ''); b2.setAttribute('aria-label', `Verso ${i + 1}: ${v} (${v.length} letras)`);
+      b2.innerHTML = `<span class="n">${i + 1}</span><span class="b" style="width:0"><em>${v}</em></span>`;
+      b2.addEventListener('click', () => { pick(i); document.getElementById('poema').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+      lens.appendChild(b2);
+    });
+    if (si < 3) { const g = document.createElement('div'); g.className = 'gap'; lens.appendChild(g); }
+  });
+  const fillBars = () => $$('.len', lens).forEach((b, i) => { $('.b', b).style.width = (V[i].length / maxL * 62) + '%'; });
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fillBars(); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(lens);
+    setTimeout(fillBars, 2500);
+  } else fillBars();
+
+  /* ---------- linhas temáticas ---------- */
+  const LINES = [
+    ['Arte poética', 'É a linha mais forte. O poema fala do próprio material da poesia: as palavras. Isto chama-se metapoesia, porque a poesia pensa sobre si mesma. Para o poeta, a palavra não serve só para comunicar: é um ser vivo, com memória, luz e sombra.', [1, 6, 12]],
+    ['Figurações do poeta', 'O poeta aparece como alguém que cuida das palavras e as escolhe uma a uma. A pergunta final deixa no ar a ideia de que o poeta precisa de quem o escute, e liga as palavras ao amor e à natureza.', [8, 15, 16]],
+    ['Tradição literária', 'Na forma, o poema afasta-se da tradição: não tem rima nem métrica fixa. Mas nos temas continua ligado à poesia de sempre, sobretudo à natureza, que aparece em quase todos os versos.', [0, 5, 19]],
+    ['Representações do contemporâneo', 'Os versos livres e muito curtos, a linguagem simples e a ausência de rima são marcas da poesia do nosso tempo. A pergunta sobre quem escuta as palavras também é atual, num mundo cheio de ruído.', [11, 16]]
+  ];
+  $('#lines').innerHTML = LINES.map(([t, p, vs], i) => `<div class="line" data-open="${i === 0}"><button aria-expanded="${i === 0}"><span class="k">${String.fromCharCode(97 + i)})</span><h3>${t}</h3><span class="pm" aria-hidden="true">+</span></button>
+    <div class="body"${i === 0 ? '' : ' hidden'}><p>${p}</p><div class="vchips">${vs.map(v => `<button class="vchip" data-v="${v}">«${V[v]}»<small>v. ${v + 1}</small></button>`).join('')}</div></div></div>`).join('');
+  $('#lines').addEventListener('click', e => {
+    const vc = e.target.closest('.vchip');
+    if (vc) { pick(+vc.dataset.v); document.getElementById('poema').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
+    const hb = e.target.closest('.line > button'); if (!hb) return;
+    const line = hb.parentElement, open = line.dataset.open !== 'true';
+    line.dataset.open = open; hb.setAttribute('aria-expanded', open); $('.body', line).hidden = !open;
+  });
+
+  /* ---------- concha ---------- */
+  const EX = ['saudade', 'obrigado', 'mar'];
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem('concha-palavras') || '[]'); if (!Array.isArray(mine)) mine = []; } catch (e) { mine = []; }
+  function renderShell() {
+    const ex = mine.length ? [] : EX;
+    $('#shell').innerHTML = ex.map(w => `<span class="w ex" title="exemplo">${w}</span>`).join('') + mine.map(w => `<span class="w">${w.replace(/[<>&"]/g, '')}</span>`).join('');
+  }
+  $('#give').addEventListener('submit', e => {
+    e.preventDefault();
+    const w = $('#palavra').value.trim(); if (!w) return;
+    mine.push(w); if (mine.length > 30) mine.shift();
+    try { localStorage.setItem('concha-palavras', JSON.stringify(mine)); } catch (err) {}
+    $('#palavra').value = ''; renderShell();
+  });
+  renderShell();
+
+  /* ---------- navegação ---------- */
+  const secs = $$('main section, body > section');
+  const links = $$('.bar a');
+  if ('IntersectionObserver' in window) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(s => io2.observe(s));
+  }
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.target.type === 'range') return;
+    const y = window.scrollY + 80;
+    let idx = 0; secs.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+    const next = e.key === 'ArrowRight' ? Math.min(secs.length - 1, idx + 1) : Math.max(0, idx - 1);
+    secs[next].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
